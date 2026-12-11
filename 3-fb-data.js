@@ -10,6 +10,7 @@ const Data = (function () {
   const LS_PW = 'aqar_admin_pw';
 
   const FB = window.FIREBASE_CONFIG || null;
+  const API = String(window.API_URL || '').trim();
   let app = null, db = null, auth = null;
   if (FB && FB.apiKey && FB.projectId && window.firebase) {
     try {
@@ -20,8 +21,54 @@ const Data = (function () {
   }
 
   function isLive() { return !!(db && auth); }
-  function hasSheet() { return false; }
+  function apiMode() { return !!API; }
+  function hasSheet() { return apiMode(); }
   function currentUser() { return (auth && auth.currentUser) ? auth.currentUser : null; }
+
+  /* ---------- سيرفر Apps Script ---------- */
+  function apiUrl(action) {
+    return API + (API.indexOf('?') > -1 ? '&' : '?') + 'action=' + encodeURIComponent(action);
+  }
+
+  async function apiCall(action, payload) {
+    const opts = payload
+      ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action }, payload)) }
+      : { method: 'GET' };
+    let res;
+    try { res = await fetch(apiUrl(action), opts); } catch (e) { throw new Error('مش قادر أوصل للسيرفر — اتأكد من الإنترنت'); }
+    const text = await res.text();
+    let j = null;
+    try { j = JSON.parse(text); } catch (e) { throw new Error('رد غير متوقع من السيرفر'); }
+    if (j && j.ok === false) {
+      const msg = String(j.error || 'خطأ');
+      const err = new Error(msg === 'wrong' ? 'كلمة السر غلط' : msg === 'wrong-current' ? 'كلمة السر الحالية غلط' : msg);
+      if (msg === 'first-run') err.code = 'first-run';
+      throw err;
+    }
+    return j || {};
+  }
+
+  function rowObj(r) {
+    if (!r || typeof r !== 'object') return {};
+    let o = {};
+    if (typeof r.json === 'string' && r.json) { try { o = JSON.parse(r.json) || {}; } catch (e) { o = {}; } }
+    else o = Object.assign({}, r);
+    if (r.id && !o.id) o.id = r.id;
+    return o;
+  }
+
+  function driveImg(u) {
+    if (typeof u !== 'string' || !u) return u;
+    if (u.indexOf('drive.google.com') === -1) return u;
+    const m = u.match(/id=([A-Za-z0-9_\-]+)/);
+    return m ? ('https://lh3.googleusercontent.com/d/' + m[1]) : u;
+  }
+
+  async function uploadPhotoData(dataUrl, name) {
+    const j = await apiCall('uploadPhoto', { dataUrl: dataUrl, name: name || 'photo.jpg' });
+    if (!j.url) throw new Error('الصورة مترفعتش — جرّب صورة أصغر');
+    return j.url;
+  }
 
   function demoFlats() {
     const saved = Store.get(LS_FLATS, null);
@@ -83,6 +130,15 @@ const Data = (function () {
   /* ---------- قراءة ---------- */
   async function loadFlats(opts) {
     opts = opts || {};
+    if (apiMode()) {
+      const j = await apiCall('flats');
+      const rows = (Array.isArray(j.flats) ? j.flats : []).map(rowObj);
+      const flats = rows.map(normalizeFlat).map(function (f) {
+        if (Array.isArray(f.images)) f.images = f.images.map(driveImg);
+        return f;
+      });
+      return { flats: flats, source: 'apps-script' };
+    }
     if (isLive()) {
       try {
         const snap = await db.collection('units').get();
@@ -104,6 +160,10 @@ const Data = (function () {
   }
 
   async function authState() {
+    if (apiMode()) {
+      const j = await apiCall('authState');
+      return { configured: !!j.configured };
+    }
     if (isLive()) {
       try {
         const snap = await db.collection('settings').doc('admin').get();
@@ -126,6 +186,10 @@ const Data = (function () {
   }
 
   async function setPassword(password, current, token) {
+    if (apiMode()) {
+      const j = await apiCall('setPassword', { password: password, current: current || '' });
+      return { token: j.token || ('api-' + Date.now()) };
+    }
     if (isLive()) {
       if (!currentUser()) throw needGoogle();
       const ref = db.collection('settings').doc('admin');
@@ -150,6 +214,10 @@ const Data = (function () {
 
   /* ---------- دخول الأدمن ---------- */
   async function login(password) {
+    if (apiMode()) {
+      const j = await apiCall('login', { password: password });
+      return j.token || ('api-' + Date.now());
+    }
     if (isLive()) {
       if (!currentUser()) throw needGoogle();
       const snap = await db.collection('settings').doc('admin').get();
@@ -166,6 +234,22 @@ const Data = (function () {
 
   /* ---------- كتابة ---------- */
   async function saveFlat(flat, token) {
+    if (apiMode()) {
+      const id = String(flat.id || '').trim();
+      if (!id) throw new Error('كود الوحدة مطلوب');
+      const rec = Object.assign({}, flat, { id: id });
+      if (Array.isArray(rec.images)) {
+        const saved = [];
+        for (const im of rec.images) {
+          if (typeof im !== 'string' || !im) continue;
+          if (im.indexOf('data:') === 0) saved.push(await uploadPhotoData(im));
+          else saved.push(im);
+        }
+        rec.images = saved;
+      }
+      const j = await apiCall('saveFlat', { flat: rec });
+      return normalizeFlat(j.flat || rec);
+    }
     if (isLive()) {
       if (!currentUser()) throw needGoogle();
       const id = String(flat.id || '').trim();
@@ -191,6 +275,10 @@ const Data = (function () {
   }
 
   async function deleteFlat(id, token) {
+    if (apiMode()) {
+      await apiCall('deleteFlat', { id: String(id) });
+      return true;
+    }
     if (isLive()) {
       if (!currentUser()) throw needGoogle();
       await db.collection('units').doc(String(id)).delete();
@@ -222,6 +310,7 @@ const Data = (function () {
 
   async function uploadPhoto(file, token) {
     const dataUrl = await downscale(file, 1400);
+    if (apiMode()) return await uploadPhotoData(dataUrl, file && file.name);
     if (isLive() && !currentUser()) throw needGoogle();
     if (dataUrl.length > 900000) throw new Error('الصورة كبيرة جدًا — جرّب صورة أصغر');
     return dataUrl;
@@ -235,6 +324,17 @@ const Data = (function () {
       record.uid = u.uid;
       record.email = u.email || '';
       if (!record.name) record.name = u.displayName || '';
+    }
+    if (apiMode()) {
+      try {
+        await apiCall('lead', { lead: record });
+        return { ok: true, queued: false };
+      } catch (e) {
+        const q = Store.get('aqar_lead_queue', []);
+        q.push(record);
+        Store.set('aqar_lead_queue', q);
+        return { ok: true, queued: true };
+      }
     }
     if (isLive()) {
       try {
@@ -254,6 +354,10 @@ const Data = (function () {
   }
 
   async function loadLeads(token) {
+    if (apiMode()) {
+      const j = await apiCall('leads');
+      return (Array.isArray(j.leads) ? j.leads : []).map(rowObj);
+    }
     if (isLive()) {
       if (!currentUser()) throw needGoogle();
       const snap = await db.collection('leads').orderBy('created', 'desc').limit(500).get();
@@ -265,6 +369,14 @@ const Data = (function () {
   }
 
   async function flushLeadQueue() {
+    if (apiMode()) {
+      const q0 = Store.get('aqar_lead_queue', []);
+      if (!q0.length) return;
+      const left0 = [];
+      for (const lead of q0) { try { await apiCall('lead', { lead: lead }); } catch (e) { left0.push(lead); } }
+      Store.set('aqar_lead_queue', left0);
+      return;
+    }
     if (!isLive()) return;
     const q = Store.get('aqar_lead_queue', []);
     if (!q.length) return;
@@ -297,7 +409,7 @@ const Data = (function () {
     loadFlats: loadFlats, login: login, authState: authState, setPassword: setPassword,
     saveFlat: saveFlat, deleteFlat: deleteFlat, uploadPhoto: uploadPhoto,
     addLead: addLead, loadLeads: loadLeads, flushLeadQueue: flushLeadQueue,
-    isLive: isLive, hasSheet: hasSheet, demoFlats: demoFlats,
+    isLive: isLive, apiMode: apiMode, hasSheet: hasSheet, demoFlats: demoFlats,
     signInGoogle: signInGoogle, signOutGoogle: signOutGoogle,
     currentUser: currentUser, onChange: onChange
   };
