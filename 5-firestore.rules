@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email == 'kareememad12007925@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    // الوحدات: أي حد يقرأ، الإدارة بس تكتب
+    match /units/{unitId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // الصور المضغوطة: أي حد يقرأ، الإدارة بس تكتب
+    match /photos/{photoId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // العملاء: أي زائر مسجل بجوجل يكتب، الإدارة بس تقرأ
+    match /leads/{leadId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // إعدادات كلمة السر: قراءة عامة (hash بس)، كتابة للإدارة
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
