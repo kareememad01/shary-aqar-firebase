@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1b2a" />
+<meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+<title>شاري عقار — شقق وفلل ومكاتب في الجيزة و6 أكتوبر</title>
+<meta name="description" content="شاري عقار — شقق وفلل ومكاتب للبيع والإيجار في الشيخ زايد و6 أكتوبر والمهندسين. صور، أسعار، ومواقع على الخريطة، وتواصل مباشر على واتساب." />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwZDFiMmEiLz4KICA8cGF0aCBkPSJNMTIgMzQgMzIgMTZsMjAgMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5Yjk2YSIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xOSAzMXYxOWg5VjM5aDh2MTFoOVYzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDliOTZhIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* خطوط الموقع — مستضافة محليًا (مفيش اعتماد على جوجل فونتس وقت الفتح) */
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   مكتب عقاري — ستايل الموقع العام
+   ========================================================= */
+:root {
+  --navy: #0a2a4a;
+  --navy-2: #103a63;
+  --navy-3: #16548c;
+  --gold: #d9a441;
+  --gold-2: #f0c674;
+  --gold-soft: #f3e6c8;
+  --cream: #f8f5ef;
+  --cream-2: #f1ece1;
+  --ink: #16232f;
+  --muted: #6b7a89;
+  --line: #e6dfd2;
+  --white: #fff;
+  --ok: #1f9d6b;
+  --danger: #c0392b;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px rgba(13, 27, 42, .09);
+  --shadow-lg: 0 24px 60px rgba(13, 27, 42, .18);
+  --ff: 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-display: 'Cairo', 'Tajawal', sans-serif;
+  --header-h: 74px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { padding-bottom: 0; }
+
+body {
+  margin: 0;
+  font-family: var(--ff);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.locked { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+h1, h2, h3, h4 { font-family: var(--ff-display); line-height: 1.25; margin: 0 0 .5em; letter-spacing: -.2px; }
+h2 { font-size: clamp(1.55rem, 4.2vw, 2.5rem); font-weight: 800; }
+p { margin: 0 0 1em; }
+
+.wrap { width: min(1200px, 100% - 2.4rem); margin-inline: auto; }
+@media (min-width: 900px) { .wrap { width: min(1200px, 100% - 4rem); } }
+
+.ico { width: 20px; height: 20px; flex: 0 0 auto; }
+.ico-lg { width: 46px; height: 46px; }
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .85rem 1.5rem; border-radius: 999px; border: 1.5px solid transparent;
+  font-weight: 700; font-size: .98rem; font-family: var(--ff);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.97); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #b98f35); color: #1a1204; box-shadow: 0 8px 22px rgba(200,162,74,.32); }
+.btn-gold:hover { box-shadow: 0 12px 28px rgba(200,162,74,.42); transform: translateY(-2px); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-2); transform: translateY(-2px); }
+.btn-outline { border-color: var(--line); background: #fff; color: var(--ink); }
+.btn-outline:hover { border-color: var(--navy); }
+.btn-wa { background: #25d366; color: #04331a; }
+.btn-wa:hover { background: #1fbe5a; transform: translateY(-2px); }
+.btn-sm { padding: .55rem 1.1rem; font-size: .9rem; }
+.btn-block { width: 100%; }
+
+/* ---------------- Header ---------------- */
+.site-header {
+  position: fixed; inset-inline: 0; top: 0; z-index: 900;
+  transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s;
+  padding-top: env(safe-area-inset-top);
+}
+.site-header.solid {
+  background: var(--navy);
+  box-shadow: 0 6px 26px rgba(0,0,0,.22);
+}
+.header-inner { display: flex; align-items: center; gap: 1rem; height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: .7rem; color: #fff; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(150deg, rgba(200,162,74,.26), rgba(200,162,74,.05));
+  border: 1px solid rgba(200,162,74,.5); color: var(--gold-2);
+  box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.brand-mark svg { width: 26px; height: 26px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text { min-width: 0; }
+.brand-text strong { font-family: var(--ff-display); font-weight: 900; font-size: 1.08rem; white-space: nowrap; letter-spacing: -.3px; }
+.brand-text strong.wordmark { position: relative; }
+.brand-text small { color: rgba(255,255,255,.6); font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) {
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: .95rem; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand { gap: .5rem; }
+}
+
+.nav { display: none; margin-inline-start: auto; gap: .35rem; }
+.nav a {
+  color: rgba(255,255,255,.78); padding: .5rem .85rem; border-radius: 999px;
+  font-weight: 500; font-size: .95rem; transition: color .2s, background .2s;
+}
+.nav a:hover, .nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+
+.header-actions { display: flex; align-items: center; gap: .6rem; margin-inline-start: auto; }
+.header-cta span { display: inline; }
+.burger { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); display: grid; place-content: center; gap: 5px; }
+.burger span { display: block; width: 20px; height: 2px; background: #fff; border-radius: 2px; transition: transform .25s, opacity .2s; }
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (min-width: 980px) {
+  .nav { display: flex; margin-inline-start: 2rem; }
+  .header-actions { margin-inline-start: 1.5rem; }
+  .header-cta span { display: inline; }
+  .burger { display: none; }
+}
+
+/* mobile drawer */
+@media (max-width: 979px) {
+  .nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; display: flex; flex-direction: column;
+    background: var(--navy); padding: 1rem 1.2rem 1.6rem; gap: .2rem;
+    transform: translateY(-130%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  }
+  .nav.open { transform: translateY(0); }
+  .nav a { padding: .9rem 1rem; border-radius: 12px; font-size: 1rem; }
+}
+
+/* ---------------- Hero ---------------- */
+.hero { position: relative; min-height: 94vh; min-height: 94svh; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 2rem) 0 2.2rem; overflow: hidden; }
+@media (max-width: 760px) {
+  .hero { padding-bottom: 6.4rem; }
+  body { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
+}
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; animation: heroZoom 22s ease-out forwards; }
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13,27,42,.86) 0%, rgba(13,27,42,.55) 38%, rgba(13,27,42,.82) 100%),
+    radial-gradient(120% 80% at 80% 10%, rgba(200,162,74,.22), transparent 60%);
+}
+.hero-inner { position: relative; z-index: 2; color: #fff; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700;
+  letter-spacing: .3px; text-transform: none; color: var(--gold-2);
+  background: rgba(200,162,74,.12); border: 1px solid rgba(200,162,74,.35);
+  padding: .38rem .85rem; border-radius: 999px; margin-bottom: 1rem;
+}
+.eyebrow.dark { color: #8a6d24; background: var(--gold-soft); border-color: #e6d3a6; }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.hero h1 {
+  font-size: clamp(2.1rem, 8.4vw, 4.1rem); font-weight: 900; color: #fff; margin-bottom: .6rem;
+  animation: riseIn .9s .05s both cubic-bezier(.2,.8,.2,1);
+}
+.hero h1 em { font-style: normal; color: var(--gold-2); }
+.hero-sub {
+  max-width: 34rem; color: rgba(255,255,255,.82); font-size: clamp(.98rem, 2.4vw, 1.1rem);
+  animation: riseIn .9s .18s both cubic-bezier(.2,.8,.2,1);
+}
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.search-card {
+  display: grid; grid-template-columns: 1fr; gap: .7rem; background: #fff; border-radius: 20px;
+  padding: 1rem; box-shadow: var(--shadow-lg); margin: 1.6rem 0 1.4rem;
+  animation: riseIn .9s .3s both cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 760px) {
+  .search-card { grid-template-columns: 1fr 1fr 1fr 1.4fr auto; align-items: end; padding: 1.1rem; }
+}
+.field { display: flex; flex-direction: column; gap: .3rem; }
+.field label { font-size: .74rem; font-weight: 700; color: var(--muted); padding-inline-start: .2rem; }
+.field select, .field input {
+  width: 100%; border: 1.5px solid var(--line); background: var(--cream); border-radius: 12px;
+  padding: .72rem .8rem; font-family: inherit; font-size: .95rem; color: var(--ink);
+  transition: border-color .2s, background .2s;
+}
+.field select:focus, .field input:focus { outline: none; border-color: var(--gold); background: #fff; }
+.search-btn { height: 48px; padding-inline: 1.4rem; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem;
+  border-top: 1px solid rgba(255,255,255,.14); padding-top: 1.1rem;
+  animation: riseIn .9s .42s both cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat b { display: block; font-family: var(--ff-display); font-size: 1.5rem; color: var(--gold-2); font-weight: 800; }
+.stat span { font-size: .8rem; color: rgba(255,255,255,.68); }
+
+/* ---------------- Sections ---------------- */
+.section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+.section-head { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.8rem; }
+.section-head.center { text-align: center; align-items: center; }
+.section-sub { color: var(--muted); margin: 0; max-width: 40rem; }
+@media (min-width: 760px) {
+  .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .section-head.center { flex-direction: column; }
+}
+.sort-wrap { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
+.sort-wrap select {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: .5rem .7rem;
+  font-family: inherit; font-size: .88rem; color: var(--ink);
+}
+
+.chips { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .6rem; margin-bottom: 1.2rem; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+  padding: .5rem 1.1rem; font-size: .9rem; font-weight: 600; white-space: nowrap; transition: all .2s;
+}
+.chip.active, .chip:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ---------------- Cards ---------------- */
+.grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+
+.card {
+  background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  border: 1px solid rgba(230,223,210,.7); display: flex; flex-direction: column;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+  animation: cardIn .5s both cubic-bezier(.2,.8,.2,1);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(13,27,42,.16); }
+.card-media { position: relative; aspect-ratio: 16/10.5; overflow: hidden; background: var(--cream-2); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.card:hover .card-media img { transform: scale(1.07); }
+.card-badges { position: absolute; top: .7rem; inset-inline-start: .7rem; display: flex; gap: .4rem; }
+.badge {
+  font-size: .72rem; font-weight: 800; padding: .3rem .7rem; border-radius: 999px;
+  background: var(--navy); color: #fff; letter-spacing: .2px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.badge.gold { background: linear-gradient(135deg, var(--gold), #b98f35); color: #1a1204; }
+.badge.cat { background: var(--navy); color: #fff; }
+.badge.ghost { background: rgba(255,255,255,.9); color: var(--navy); }
+.badge.status-محجوز { background: #b7791f; }
+.badge.status-تم-البيع { background: #8a3b3b; }
+.card-code {
+  position: absolute; bottom: .7rem; inset-inline-end: .7rem;
+  background: rgba(13,27,42,.92); color: #fff; padding: .42rem .85rem; border-radius: 12px;
+  font-weight: 800; font-size: .92rem; font-family: var(--ff-display); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(200,162,74,.45);
+}
+.card-price {
+  position: absolute; bottom: .7rem; inset-inline-end: .7rem;
+  background: rgba(13,27,42,.9); color: #fff; padding: .42rem .85rem; border-radius: 12px;
+  font-weight: 800; font-size: .95rem; font-family: var(--ff-display); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.card-price small { font-weight: 500; font-size: .7rem; opacity: .8; }
+.card-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0 0 .4rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-loc { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .84rem; margin-bottom: .7rem; }
+.card-loc .ico { width: 15px; height: 15px; }
+.card-specs { display: flex; gap: .9rem; padding: .7rem 0; border-top: 1px dashed var(--line); margin-bottom: .8rem; }
+.card-specs span { display: flex; align-items: center; gap: .3rem; font-size: .82rem; color: var(--ink); font-weight: 600; }
+.card-specs .ico { width: 16px; height: 16px; color: var(--gold); }
+.card-actions { display: flex; gap: .5rem; margin-top: auto; }
+.card-actions .btn { flex: 1; padding: .62rem .5rem; font-size: .86rem; }
+.card-actions .btn-wa { flex: 0 0 auto; padding: .62rem .8rem; }
+
+.empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.empty h3 { color: var(--ink); }
+.empty .ico-lg { margin: 0 auto 1rem; color: var(--line); }
+
+/* ---------------- Map ---------------- */
+.section-map { background: linear-gradient(180deg, var(--cream) 0%, #efe9dd 100%); }
+.map-shell { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .map-shell { grid-template-columns: 1fr 320px; } }
+.map-canvas { height: 420px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); z-index: 1; }
+@media (min-width: 900px) { .map-canvas { height: 520px; } }
+.map-side { background: #fff; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); border: 1px solid var(--line); display: flex; flex-direction: column; max-height: 520px; }
+.map-side h3 { font-size: 1rem; margin-bottom: .7rem; }
+.map-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; }
+.map-list li button {
+  width: 100%; text-align: start; border: 1px solid var(--line); background: var(--cream);
+  border-radius: 12px; padding: .6rem .7rem; display: flex; gap: .6rem; align-items: center;
+  transition: background .2s, border-color .2s;
+}
+.map-list li button:hover, .map-list li button.active { background: var(--gold-soft); border-color: #e6d3a6; }
+.map-list img { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; flex: 0 0 auto; }
+.map-list .ml-t { font-size: .82rem; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.map-list .ml-p { font-size: .74rem; color: #8a6d24; font-weight: 700; }
+.leaflet-popup-content { font-family: var(--ff); direction: rtl; }
+.leaflet-popup-content b { font-family: var(--ff-display); }
+.popup-btn { display: inline-block; margin-top: .4rem; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: .3rem .7rem; font-family: inherit; font-size: .78rem; }
+
+/* ---------------- Features ---------------- */
+.section-features { background: var(--navy); color: #fff; }
+.section-features .eyebrow.dark { color: var(--gold-2); background: rgba(200,162,74,.12); border-color: rgba(200,162,74,.35); }
+.section-features h2 { color: #fff; }
+.features { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 2rem; }
+@media (min-width: 620px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .features { grid-template-columns: repeat(4, 1fr); } }
+.feature {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius);
+  padding: 1.4rem 1.2rem; transition: background .25s, transform .25s, border-color .25s;
+}
+.feature:hover { background: rgba(255,255,255,.08); transform: translateY(-4px); border-color: rgba(200,162,74,.4); }
+.feature-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(200,162,74,.14); color: var(--gold-2); margin-bottom: .9rem; }
+.feature-ico svg { width: 24px; height: 24px; }
+.feature h3 { font-size: 1.02rem; margin-bottom: .35rem; color: #fff; }
+.feature p { font-size: .88rem; color: rgba(255,255,255,.7); margin: 0; }
+
+/* ---------------- About ---------------- */
+.section-about { background: #fff; }
+.about-grid { display: grid; gap: 1.8rem; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1.05fr 1fr; gap: 3rem; } }
+.about-media { position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.about-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3.2; }
+.about-badge {
+  position: absolute; bottom: 1rem; inset-inline-start: 1rem; background: rgba(13,27,42,.9);
+  color: #fff; border-radius: 16px; padding: .7rem 1rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-align: center;
+}
+.about-badge strong { display: block; font-family: var(--ff-display); font-size: 1.5rem; color: var(--gold-2); line-height: 1.1; }
+.about-badge span { font-size: .72rem; opacity: .85; }
+.ticks { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: grid; gap: .6rem; }
+.ticks li { display: flex; gap: .6rem; align-items: flex-start; font-size: .95rem; }
+.ticks li::before {
+  content: ""; flex: 0 0 auto; width: 20px; height: 20px; margin-top: .25rem; border-radius: 50%;
+  background: var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 13 4 4L19 7' fill='none' stroke='%238a6d24' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+
+/* ---------------- Contact ---------------- */
+.section-contact { background: var(--cream); }
+.contact-cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .contact-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .contact-cards { grid-template-columns: repeat(4, 1fr); } }
+.contact-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem;
+  display: flex; align-items: center; gap: .9rem; transition: transform .22s, box-shadow .22s, border-color .22s;
+}
+a.contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--gold); }
+.cc-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--cream-2); color: var(--navy); flex: 0 0 auto; }
+.cc-ico svg { width: 22px; height: 22px; }
+.contact-card small { display: block; font-size: .74rem; color: var(--muted); }
+.contact-card strong { font-size: .95rem; font-family: var(--ff-display); }
+
+/* ---------------- Footer ---------------- */
+.site-footer { background: var(--navy); color: rgba(255,255,255,.72); padding: 3rem 0 1.4rem; }
+.footer-grid { display: grid; gap: 1.8rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
+.footer-brand .brand-text strong { color: #fff; font-size: 1.05rem; }
+.footer-note { font-size: .88rem; margin-top: .9rem; max-width: 22rem; }
+.site-footer h4 { color: #fff; font-size: .95rem; margin-bottom: .8rem; }
+.footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; font-size: .88rem; }
+.footer-links a:hover { color: var(--gold-2); }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,.1); margin-top: 2rem; padding-top: 1.2rem; font-size: .78rem;
+}
+.ver { opacity: .55; }
+
+/* ---------------- WhatsApp float ---------------- */
+.wa-float {
+  position: fixed; bottom: calc(1.1rem + env(safe-area-inset-bottom)); inset-inline-start: 1.1rem; z-index: 800;
+  opacity: 1; transform: none; transition: transform .2s, opacity .25s;
+  width: 54px; height: 54px; border-radius: 50%; background: #25d366; color: #04331a;
+  display: grid; place-items: center; box-shadow: 0 10px 26px rgba(37,211,102,.4);
+  transition: transform .2s;
+}
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float:hover { transform: scale(1.08); }
+body.hide-fab .wa-float { opacity: 0; transform: translateY(14px) scale(.85); pointer-events: none; }
+.wa-float { box-shadow: 0 10px 26px rgba(37,211,102,.4), 0 0 0 4px rgba(255,255,255,.92); }
+@media (max-width: 430px) {
+  .wa-float { width: 48px; height: 48px; bottom: calc(.85rem + env(safe-area-inset-bottom)); inset-inline-start: .85rem; }
+  .wa-float svg { width: 25px; height: 25px; }
+}
+
+/* ---------------- Lead gate ---------------- */
+.lead-gate {
+  position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1rem;
+  background: rgba(9,18,29,.72); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  animation: fadeIn .3s both;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.lead-card {
+  width: min(520px, 100%); background: #fff; border-radius: 24px; padding: 1.5rem 1.4rem 1.3rem;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4); max-height: calc(100vh - 2rem); max-height: calc(100svh - 2rem); overflow-y: auto;
+  animation: popIn .45s cubic-bezier(.2,.9,.25,1.05) both;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
+.lead-top { text-align: center; margin-bottom: 1.1rem; }
+.lead-logo {
+  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin: 0 auto .7rem;
+  background: linear-gradient(140deg, rgba(200,162,74,.2), rgba(200,162,74,.05));
+  border: 1px solid rgba(200,162,74,.4); color: #a9852f;
+}
+.lead-logo svg { width: 30px; height: 30px; }
+.lead-top h2 { font-size: 1.35rem; margin-bottom: .3rem; }
+.lead-top p { font-size: .88rem; color: var(--muted); margin: 0; }
+.lf-row { display: grid; gap: .7rem; grid-template-columns: 1fr; }
+@media (min-width: 480px) { .lf-row { grid-template-columns: 1fr 1fr; } }
+.lf-field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .8rem; }
+.lf-field label { font-size: .78rem; font-weight: 700; color: var(--ink); }
+.lf-field label span { color: var(--danger); }
+.lf-field input, .lf-field select {
+  border: 1.5px solid var(--line); background: var(--cream); border-radius: 12px; padding: .78rem .85rem;
+  font-family: inherit; font-size: 1rem; color: var(--ink); width: 100%;
+}
+.lf-field input:focus, .lf-field select:focus { outline: none; border-color: var(--gold); background: #fff; }
+.lf-field input.invalid { border-color: var(--danger); background: #fdf2f1; }
+.err { color: var(--danger); font-size: .74rem; min-height: 1em; }
+.lf-privacy { font-size: .72rem; color: var(--muted); text-align: center; margin: .7rem 0 0; }
+.lead-done { text-align: center; padding: .5rem 0 .3rem; }
+.lead-done .tick {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem; display: grid; place-items: center;
+  background: rgba(31,157,107,.12); color: var(--ok); animation: popIn .5s both;
+}
+.lead-done .tick svg { width: 34px; height: 34px; }
+.lead-done h3 { font-size: 1.15rem; }
+.lead-done p { font-size: .9rem; color: var(--muted); margin: 0; }
+
+/* ---------------- Detail sheet ---------------- */
+.detail { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: flex-end; justify-content: center; }
+.detail-backdrop { position: absolute; inset: 0; background: rgba(9,18,29,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fadeIn .25s both; }
+.detail-sheet {
+  position: relative; width: min(760px, 100%); background: #fff; border-radius: 24px 24px 0 0;
+  max-height: 94vh; max-height: 94svh; overflow-y: auto; animation: sheetUp .4s cubic-bezier(.2,.9,.25,1) both;
+  box-shadow: 0 -20px 60px rgba(0,0,0,.3);
+}
+@media (min-width: 760px) {
+  .detail { align-items: center; padding: 1.5rem; }
+  .detail-sheet { border-radius: 24px; max-height: 90vh; max-height: 90svh; }
+}
+@keyframes sheetUp { from { transform: translateY(60px); opacity: .6; } to { transform: none; opacity: 1; } }
+.detail-close {
+  position: absolute; top: .8rem; inset-inline-end: .8rem; z-index: 5; width: 38px; height: 38px;
+  border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--ink);
+  font-size: 1rem; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.gallery { position: relative; background: var(--cream-2); aspect-ratio: 16/10; overflow: hidden; }
+.gallery-track { display: flex; height: 100%; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.gallery-track img { width: 100%; height: 100%; flex: 0 0 100%; object-fit: cover; }
+.g-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.9); color: var(--navy); font-size: 1.5rem; line-height: 1;
+  display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.g-nav.prev { inset-inline-start: .7rem; }
+.g-nav.next { inset-inline-end: .7rem; }
+.g-dots { position: absolute; bottom: .7rem; inset-inline: 0; display: flex; justify-content: center; gap: .35rem; }
+.g-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); transition: all .25s; }
+.g-dots i.on { background: #fff; width: 18px; border-radius: 4px; }
+.detail-body { padding: 1.2rem 1.3rem 1.6rem; }
+.detail-head .badge { display: inline-block; margin-inline-end: .35rem; }
+.detail-head h2 { font-size: 1.3rem; margin: .6rem 0 .3rem; }
+.detail-loc { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .86rem; margin: 0 0 .8rem; }
+.detail-loc .ico { width: 16px; height: 16px; }
+.detail-price { font-family: var(--ff); font-size: .95rem; font-weight: 700; color: var(--muted); background: var(--cream); border: 1px dashed var(--line); border-radius: 12px; padding: .7rem .9rem; margin-bottom: 1rem; }
+.detail-price small { font-size: .8rem; color: var(--muted); font-weight: 600; font-family: var(--ff); }
+.specs { list-style: none; padding: 0; margin: 0 0 1.1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+@media (min-width: 520px) { .specs { grid-template-columns: repeat(4, 1fr); } }
+.specs li { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .5rem; text-align: center; }
+.specs b { display: block; font-family: var(--ff-display); font-size: 1rem; }
+.specs span { font-size: .7rem; color: var(--muted); }
+.detail-desc { font-size: .93rem; color: #3c4a57; line-height: 1.85; margin-bottom: 1.1rem; }
+.mini-map { height: 190px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 1.1rem; }
+.detail-actions { display: grid; gap: .6rem; }
+.detail-code { font-size: .74rem; color: var(--muted); text-align: center; margin: .9rem 0 0; }
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: fixed; top: calc(var(--header-h) + .6rem); left: 50%; right: auto; transform: translate(-50%, -12px);
+  width: max-content; max-width: min(88vw, 30rem);
+  background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 14px;
+  font-size: .84rem; line-height: 1.55;
+  opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
+  box-shadow: var(--shadow-lg); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.ok { background: var(--ok); }
+.toast.err { background: var(--danger); }
+
+/* ---------------- Reveal ---------------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------------- صفحات داخلية (تعريف / شروط) ---------------- */
+.page-hero {
+  position: relative; padding: calc(var(--header-h) + 2.6rem) 0 2.6rem; color: #fff;
+  background: linear-gradient(160deg, #082441 0%, var(--navy) 60%, var(--navy-2) 100%);
+  overflow: hidden;
+}
+.page-hero::after {
+  content: ''; position: absolute; inset: -30% -10% auto -10%; height: 130%;
+  background: radial-gradient(45% 55% at 78% 12%, rgba(217,164,65,.18), transparent 72%);
+  pointer-events: none;
+}
+.page-hero h1 { font-size: clamp(1.75rem, 6vw, 2.8rem); font-weight: 900; margin-bottom: .4rem; color: #fff; }
+.page-hero p { color: rgba(255,255,255,.78); max-width: 42rem; margin: 0; font-size: .98rem; }
+.crumbs { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: rgba(255,255,255,.6); margin-bottom: .9rem; }
+.crumbs a:hover { color: var(--gold-2); }
+.crumbs span { opacity: .5; }
+
+.prose { max-width: 52rem; }
+.prose h2 { font-size: clamp(1.25rem, 3.4vw, 1.6rem); margin-top: 0; }
+.prose h3 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; color: var(--navy); }
+.prose p, .prose li { font-size: .96rem; color: #33414f; }
+.prose ul, .prose ol { padding-inline-start: 1.2rem; margin: 0 0 1rem; }
+.prose li { margin-bottom: .4rem; }
+.card-block { background: #fff; border: 1px solid rgba(230,223,210,.9); border-radius: var(--radius); padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: var(--shadow); margin-bottom: 1.1rem; }
+.updated { font-size: .82rem; color: var(--muted); }
+
+.steps { display: grid; gap: 1rem; grid-template-columns: 1fr; counter-reset: st; }
+@media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { background: #fff; border: 1px solid rgba(230,223,210,.9); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); position: relative; }
+.step::before {
+  counter-increment: st; content: counter(st);
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+  background: var(--navy); color: var(--gold-2); font-weight: 800; font-family: var(--ff-display);
+  margin-bottom: .7rem; font-size: .95rem;
+}
+.step h3 { font-size: 1rem; margin-bottom: .35rem; }
+.step p { font-size: .88rem; color: var(--muted); margin: 0; }
+
+.area-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.area-chips span {
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: .45rem 1rem; font-size: .88rem; font-weight: 600;
+}
+
+.cta-band {
+  background: linear-gradient(140deg, var(--navy), var(--navy-2)); color: #fff;
+  border-radius: 24px; padding: clamp(1.4rem, 5vw, 2.6rem); text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.cta-band h2 { color: #fff; margin-bottom: .4rem; }
+.cta-band p { color: rgba(255,255,255,.78); max-width: 34rem; margin: 0 auto 1.2rem; }
+.cta-band .cta-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+.footer-social { display: flex; gap: .5rem; margin-top: .9rem; }
+.footer-social a {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff;
+  transition: background .2s, transform .2s;
+}
+.footer-social a:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+.footer-social svg { width: 18px; height: 18px; }
+
+/* زر «افتح الموقع على الخريطة» — بيختفي خالص لو الوحدة ملهاش لينك صحيح */
+#dMapsBtn[hidden] { display: none !important; }
+
+/* iOS Safari: stop zoom-on-focus and text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }
+
+</style>
+</head>
+<body>
+
+<!-- ===================== الهيدر ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 34 32 14l22 20" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 31v19h10V39h10v11h10V31" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong class="wordmark" data-site-name>شاري عقار</strong>
+        <small data-site-tagline>شقق · فلل · مكاتب</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#flats">العقارات</a>
+      <a href="#map">الخريطة</a>
+      <a href="#about">عن المكتب</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm header-cta" data-wa-generic href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.3.4-.1.7.5.9 1.5 1.9 2.4 2.3.3.1.5.1.7-.1l.6-.6c.2-.2.4-.3.7-.2l1.9.9c.3.1.5.3.5.6 0 .8-.4 1.6-1 1.9-.6.4-1.4.5-2.3.2-1.8-.5-3.6-1.8-4.9-3.4-.9-1.1-1.5-2.4-1.6-3.4-.1-.8.1-1.5.4-2Z" fill="currentColor"/></svg>
+        <span>واتساب</span>
+      </a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== الهيرو ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=70&auto=format" alt="عقارات مميزة" fetchpriority="high" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><span class="dot"></span> مكتب عقاري في الجيزة و6 أكتوبر</p>
+    <h1>اختار بيتك الجديد<br><em>من أول زيارة</em></h1>
+    <p class="hero-sub">وحدات مختارة بعناية، بصور حقيقية وأسعار واضحة، وكل التفاصيل قدامك قبل ما تتحرك من مكانك.</p>
+
+    <div class="search-card" role="search">
+      <div class="field">
+        <label>الغرض</label>
+        <select id="fPurpose">
+          <option value="">الكل</option>
+          <option value="بيع">شراء</option>
+          <option value="إيجار">إيجار</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>الفئة</label>
+        <select id="fType">
+          <option value="">كل الفئات</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>المنطقة</label>
+        <select id="fDistrict">
+          <option value="">كل المناطق</option>
+        </select>
+      </div>
+      <div class="field field-search">
+        <label>بتدور على إيه؟</label>
+        <input id="fQuery" type="search" placeholder="مثال: 3 غرف في الشيخ زايد" />
+      </div>
+      <button class="btn btn-gold search-btn" id="searchBtn">
+        <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>ابحث</span>
+      </button>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><b data-count="24">0</b><span>وحدة معروضة</span></div>
+      <div class="stat"><b data-count="12">0</b><span>سنة خبرة</span></div>
+      <div class="stat"><b data-count="380">0</b><span>عميل سعيد</span></div>
+      <div class="stat"><b data-count="9">0</b><span>مناطق بنغطيها</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== العقارات ===================== -->
+<section class="section" id="flats">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow dark"><span class="dot"></span> أحدث الوحدات</p>
+        <h2>عقارات متاحة دلوقتي</h2>
+        <p class="section-sub">كل وحدة بصورها وتفاصيلها وموقعها على الخريطة.</p>
+      </div>
+      <div class="sort-wrap">
+        <label for="sortBy">ترتيب:</label>
+        <select id="sortBy">
+          <option value="new">الأحدث</option>
+          <option value="area-desc">المساحة: الأكبر</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips reveal" id="purposeChips">
+      <button class="chip active" data-purpose="">الكل</button>
+      <button class="chip" data-purpose="بيع">للبيع</button>
+      <button class="chip" data-purpose="إيجار">للإيجار</button>
+    </div>
+
+    <div class="chips reveal" id="catChips" aria-label="الفئات"></div>
+
+    <div class="grid" id="flatsGrid" aria-live="polite"></div>
+
+    <div class="empty" id="flatsEmpty" hidden>
+      <svg viewBox="0 0 24 24" class="ico-lg"><path d="M3 10 12 3l9 7v11H3V10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <h3>مفيش نتايج للبحث ده</h3>
+      <p>جرّب تغيّر المنطقة أو السعر، أو كلّمنا وإحنا ندوّر لك.</p>
+      <a class="btn btn-navy" data-wa-generic href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الخريطة ===================== -->
+<section class="section section-map" id="map">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow dark"><span class="dot"></span> المواقع</p>
+        <h2>شوف كل وحدة على الخريطة</h2>
+        <p class="section-sub">اضغط على أي علامة تشوف تفاصيل الوحدة.</p>
+      </div>
+    </div>
+    <div class="map-shell reveal">
+      <div id="mapCanvas" class="map-canvas"></div>
+      <aside class="map-side">
+        <h3>الوحدات على الخريطة</h3>
+        <ul id="mapList" class="map-list"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ليه تختارنا ===================== -->
+<section class="section section-features" id="why">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow dark"><span class="dot"></span> ليه إحنا</p>
+      <h2>بنسهّل عليك القرار</h2>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>صور وتفاصيل حقيقية</h3>
+        <p>كل وحدة بنزورها وبنصوّرها بنفسنا، وبنكتب المساحة والسعر الحقيقي من غير مبالغة.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>موقع على الخريطة</h3>
+        <p>تعرف الوحدة فين بالظبط والمدارس والخدمات حوالينها قبل ما تزور.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v11H8l-4 3V6Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>رد على واتساب في دقايق</h3>
+        <p>ضغطة واحدة وبيتبعت لك ملف الوحدة كامل على واتساب مع الصور والسعر.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-ico">
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>متابعة لحد التسليم</h3>
+        <p>من المعاينة للتعاقد، بنمشي معاك خطوة بخطوة في كل الأوراق.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== عن المكتب ===================== -->
+<section class="section section-about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=70&auto=format" alt="وحداتنا" loading="lazy" />
+      <div class="about-badge">
+        <strong>12+</strong>
+        <span>سنة في السوق العقاري</span>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow dark"><span class="dot"></span> عن المكتب</p>
+      <h2>بنشتغل على الوحدات اللي بنضمنها</h2>
+      <p>إحنا مكتب عقاري متخصص في غرب الجيزة: الشيخ زايد، 6 أكتوبر، حدائق أكتوبر، والمهندسين. بنشتغل على وحدات سكنية وإدارية للبيع والإيجار، وبنختار كل وحدة قبل ما نعرضها.</p>
+      <ul class="ticks">
+        <li>معاينة مجانية ومفيش أي رسوم على العميل</li>
+        <li>أسعار حقيقية ومطابقة للسوق</li>
+        <li>بنراجع أوراق الوحدة والملكية</li>
+        <li>متابعة كاملة لحد التسليم</li>
+      </ul>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn btn-navy" data-wa-generic href="#" target="_blank" rel="noopener">اتكلم مع مستشار عقاري</a>
+        <a class="btn btn-outline" href="about.html">تعريف بالموقع</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== اتصل بنا ===================== -->
+<section class="section section-contact" id="contact">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow dark"><span class="dot"></span> تواصل</p>
+      <h2>إحنا في انتظارك</h2>
+      <p class="section-sub">قول لنا بتدور على إيه وإحنا نرشّح لك 3 وحدات مناسبة.</p>
+    </div>
+    <div class="contact-cards">
+      <a class="contact-card reveal" data-tel href="#">
+        <span class="cc-ico">
+          <svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <div><small>اتصل بنا</small><strong data-phone>+20 100 000 0000</strong></div>
+      </a>
+      <a class="contact-card reveal" data-wa-generic href="#" target="_blank" rel="noopener">
+        <span class="cc-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <div><small>واتساب</small><strong>ابعت رسالة فورية</strong></div>
+      </a>
+      <div class="contact-card reveal">
+        <span class="cc-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <div><small>العنوان</small><strong data-address>الجيزة، مصر</strong></div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="cc-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <div><small>مواعيد العمل</small><strong data-hours>من السبت للخميس</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفوتر ===================== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand footer-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 26 24 10l18 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 24v14h9V28h8v10h9V24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong class="wordmark" data-site-name>شاري عقار</strong></span>
+      </div>
+      <p class="footer-note">بنختار وحدات بنضمنها، ونعرضها بصور وأسعار حقيقية.</p>
+      <div class="footer-social">
+        <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="فيسبوك">
+          <svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z" fill="currentColor"/></svg>
+        </a>
+        <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="إنستجرام">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg>
+        </a>
+        <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="تيك توك">
+          <svg viewBox="0 0 24 24"><path d="M14 4v9.2a3.6 3.6 0 1 1-3-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 4c.4 2.2 1.9 3.7 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </a>
+        <a data-social="youtube" href="#" target="_blank" rel="noopener" aria-label="يوتيوب">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>
+        </a>
+        <a data-social="maps" href="#" target="_blank" rel="noopener" aria-label="موقعنا على الخريطة">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>روابط</h4>
+      <ul class="footer-links">
+        <li><a href="#flats">العقارات</a></li>
+        <li><a href="#map">الخريطة</a></li>
+        <li><a href="about.html">تعريف بالموقع</a></li>
+        <li><a href="terms.html">الشروط والأحكام</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <ul class="footer-links">
+        <li><a data-tel href="#"><span data-phone>+20 100 000 0000</span></a></li>
+        <li><a data-wa-generic href="#" target="_blank" rel="noopener">واتساب</a></li>
+        <li><span data-address>الجيزة، مصر</span></li>
+        <li><span data-hours>من السبت للخميس — 10 صباحًا حتى 8 مساءً</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> <span data-site-name>شاري عقار</span> — كل الحقوق محفوظة</span>
+    <span class="ver"><span id="dataSource">—</span> · <span id="verLabel">v1.0</span></span>
+  </div>
+</footer>
+
+
+<!-- ===================== نموذج العميل (إجباري) ===================== -->
+<div class="lead-gate" id="leadGate" hidden>
+  <div class="lead-card" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+    <div class="lead-top">
+      <span class="lead-logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 26 24 10l18 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 24v14h9V28h8v10h9V24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <h2 id="leadTitle">أهلًا بيك</h2>
+      <p>سيب لنا بياناتك مرة واحدة، ونبعتلك الوحدات اللي تناسبك أول ما تنزل.</p>
+    </div>
+        <div class="lf" id="gBlock">
+      <button type="button" class="btn btn-outline btn-block" id="gSignIn">سجّل الدخول بحساب جوجل</button>
+      <p class="lf-privacy" id="gState">سجّل بجوجل، وبعدها املا بياناتك مرة واحدة وتوصل للمكتب على طول.</p>
+    </div>
+    <form id="leadForm" novalidate>
+      <div class="lf-row">
+        <div class="lf-field">
+          <label for="leadName">الاسم <span>*</span></label>
+          <input id="leadName" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required />
+          <small class="err" data-err="name"></small>
+        </div>
+        <div class="lf-field">
+          <label for="leadPhone">رقم الموبايل <span>*</span></label>
+          <input id="leadPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required />
+          <small class="err" data-err="phone"></small>
+        </div>
+      </div>
+      <div class="lf-row">
+        <div class="lf-field">
+          <label for="leadIntent">بتدور على</label>
+          <select id="leadIntent" name="intent">
+            <option value="شراء">شقة للشراء</option>
+            <option value="إيجار">شقة للإيجار</option>
+            <option value="استثمار">استثمار</option>
+            <option value="لسه بشوف">لسه بشوف</option>
+          </select>
+        </div>
+        <div class="lf-field">
+          <label for="leadArea">المنطقة المهتم بيها</label>
+          <select id="leadArea" name="area">
+            <option value="">مفتوح</option>
+            <option value="الشيخ زايد">الشيخ زايد</option>
+            <option value="6 أكتوبر">6 أكتوبر</option>
+            <option value="حدائق أكتوبر">حدائق أكتوبر</option>
+            <option value="المهندسين">المهندسين</option>
+            <option value="غيرها">غيرها</option>
+          </select>
+        </div>
+      </div>
+      <div class="lf-field">
+        <label for="leadBudget">الميزانية التقريبية</label>
+        <select id="leadBudget" name="budget">
+          <option value="أقل من 2 مليون">أقل من 2 مليون</option>
+          <option value="2 - 4 مليون">2 - 4 مليون</option>
+          <option value="4 - 7 مليون">4 - 7 مليون</option>
+          <option value="أكتر من 7 مليون">أكتر من 7 مليون</option>
+          <option value="إيجار شهري">إيجار شهري</option>
+        </select>
+      </div>
+      <button class="btn btn-gold btn-block" type="submit" id="leadSubmit">
+        <span>دخول الموقع</span>
+      </button>
+      <p class="lf-privacy">بياناتك بتوصل للمكتب على طول، ومش بتظهر لحد تاني.</p>
+    </form>
+    <div class="lead-done" id="leadDone" hidden>
+      <div class="tick">
+        <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>تمام، وصلتنا بياناتك</h3>
+      <p>أهلًا <b id="leadHello">بيك</b>، هتلاقي الوحدات تحت وكل واحدة فيها زرار واتساب.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== تفاصيل الوحدة ===================== -->
+<div class="detail" id="detail" hidden>
+  <div class="detail-backdrop" data-close-detail></div>
+  <div class="detail-sheet" role="dialog" aria-modal="true">
+    <button class="detail-close" data-close-detail aria-label="إغلاق"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="gallery" id="gallery">
+      <div class="gallery-track" id="galleryTrack"></div>
+      <button class="g-nav prev" id="gPrev" aria-label="السابق"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="g-nav next" id="gNext" aria-label="التالي"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="g-dots" id="gDots"></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-head">
+        <span class="badge" id="dPurpose">بيع</span>
+        <span class="badge ghost" id="dType">شقة</span>
+        <h2 id="dTitle"></h2>
+        <p class="detail-loc">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span id="dAddress"></span>
+        </p>
+      </div>
+      <div class="detail-price" id="dPrice"></div>
+      <ul class="specs" id="dSpecs"></ul>
+      <p class="detail-desc" id="dDesc"></p>
+      <div class="mini-map" id="dMap"></div>
+      <div class="detail-actions">
+        <a class="btn btn-wa btn-block" id="dWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          ابعت كود الشقة على واتساب
+        </a>
+        <a class="btn btn-outline btn-block" id="dMapsBtn" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          افتح الموقع على الخريطة
+        </a>
+        <a class="btn btn-outline btn-block" id="dCall" href="#">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          اتصل بالمكتب
+        </a>
+      </div>
+      <p class="detail-code">كود الوحدة: <b id="dCode"></b></p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="fb-config.js"></script>
+<script src="fb-data.js"></script>
+<script>
+/* =========================================================
+   إعدادات الموقع — عدّل من هنا بس
+   ========================================================= */
+window.CONFIG = {
+  // بيانات المكتب (بتظهر في الهيدر والفوتر وصفحة التواصل)
+  siteName: 'شاري عقار',
+  tagline: 'شقق · فلل · مكاتب — الجيزة و6 أكتوبر',
+  phone: '01129847667',        // رقم التليفون اللي بيتصل بيه العميل
+  whatsapp: '201129847667',      // رقم الواتساب (بصيغة دولية بدون + وبدون أصفار)
+  email: 'info@example.com',
+  address: 'الجيزة، مصر',
+  hours: 'من السبت للخميس — 10 صباحًا حتى 8 مساءً',
+
+  // لينكات المكتب — سيبه فاضي لو مش موجود، والزرار بيختفي لوحده
+  social: {
+    facebook: '',
+    instagram: '',
+    tiktok: '',
+    youtube: '',
+    maps: ''            // رابط الموقع على خرائط جوجل
+  },
+
+  // الخريطة (نقطة البداية)
+  mapCenter: [29.99, 30.96],
+  mapZoom: 11,
+
+  // رابط الشيت المنشور (CSV) — بيتقرأ منه الموقع
+  // مثال: https://docs.google.com/spreadsheets/d/SHEET_ID/gviz/tq?tqx=out:csv&sheet=العقارات
+  sheetCsvUrl: '',
+
+  // رابط الـ Apps Script Web App (بيكتب منه الأدمن ونموذج العملاء)
+  // مثال: https://script.google.com/macros/s/AKfy..../exec
+  apiUrl: '',
+
+  // ملاحظة: كلمة سر الإدارة مش موجودة هنا. بتتحدد أول مرة من صفحة admin.html
+  // وبتتحفظ كـ hash (في Apps Script لو الـ apiUrl متوصل، أو على المتصفح في وضع التجربة).
+
+  currency: 'ج.م',
+  version: 'v1.0'
+};
+
+;
+/* =========================================================
+   أدوات مشتركة: CSV، تنسيق، تخزين، توست
+   ========================================================= */
+
+/* ---------- CSV parser (بيدعم علامات التنصيص والأسطر الجديدة) ---------- */
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else cell += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell); cell = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(c => c.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell);
+  if (row.some(c => c.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+/* ---------- ربط أعمدة الشيت بالحقول ---------- */
+const HEADER_ALIASES = {
+  id: ['معرف', 'id', 'كود', 'كود العقار'],
+  title: ['العنوان', 'عنوان العقار', 'title', 'الاسم'],
+  purpose: ['الغرض', 'نوع العرض', 'purpose', 'عرض'],
+  type: ['النوع', 'نوع العقار', 'type'],
+  price: ['السعر', 'price', 'سعر'],
+  area: ['المساحة', 'area', 'مساحة'],
+  rooms: ['غرف', 'غرف النوم', 'rooms'],
+  baths: ['حمامات', 'حمام', 'baths', 'حمامات ومطابخ'],
+  floor: ['الدور', 'floor'],
+  district: ['المنطقة', 'district', 'منطقة'],
+  address: ['العنوان التفصيلي', 'العنوان بالتفصيل', 'address'],
+  lat: ['خط العرض', 'lat', 'latitude'],
+  lng: ['خط الطول', 'lng', 'lon', 'longitude'],
+  mapsUrl: ['لينك الموقع', 'رابط الموقع', 'لينك الخريطة', 'رابط الخريطة', 'mapsurl', 'maps', 'map'],
+  description: ['الوصف', 'description', 'تفاصيل'],
+  images: ['الصور', 'images', 'صور'],
+  phone: ['الموبايل', 'التليفون', 'phone', 'تليفون'],
+  whatsapp: ['واتساب', 'whatsapp'],
+  status: ['الحالة', 'status'],
+  featured: ['مميز', 'featured'],
+  created: ['التاريخ', 'created', 'تاريخ الإضافة']
+};
+
+const CANONICAL_ORDER = ['id', 'title', 'purpose', 'type', 'price', 'area', 'rooms', 'baths',
+  'floor', 'district', 'address', 'lat', 'lng', 'mapsUrl', 'description', 'images', 'phone',
+  'whatsapp', 'status', 'featured', 'created'];
+
+function mapHeaders(headerRow) {
+  const clean = headerRow.map(h => String(h || '').trim().toLowerCase());
+  const map = {};
+  CANONICAL_ORDER.forEach((field, idx) => {
+    const aliases = HEADER_ALIASES[field] || [];
+    let found = -1;
+    for (const a of aliases) {
+      const at = clean.indexOf(a.toLowerCase());
+      if (at > -1) { found = at; break; }
+    }
+    map[field] = found > -1 ? found : (clean.length <= CANONICAL_ORDER.length ? idx : -1);
+  });
+  return map;
+}
+
+function toNumber(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = parseFloat(String(v).replace(/[^\d.\-]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+
+function splitImages(v) {
+  if (!v) return [];
+  return String(v).split(/[\n,|]+/).map(s => s.trim()).filter(Boolean);
+}
+
+/* لينك خرائط جوجل: بنقبله بس لو لينك خرائط فعلاً، غير كده بيرجع فاضي
+   عشان الزائر مايشوفش زر ميت */
+function safeMapsUrl(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  let u;
+  try { u = new URL(s); } catch (e) { return ''; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  const mapsHosts = /^(maps\.app\.goo\.gl|goo\.gl|maps\.google\.[a-z.]+|google\.[a-z.]+|maps\.google\.com)$/;
+  if (!mapsHosts.test(host)) return '';
+  const isShort = host === 'maps.app.goo.gl' || host === 'goo.gl' || host.indexOf('maps.google.') === 0;
+  const hasMapsPath = /^\/maps(\/|$|\?)/.test(u.pathname + (u.search ? '' : '')) || u.pathname.indexOf('/maps') === 0;
+  if (!isShort && !hasMapsPath) return '';
+  return u.href;
+}
+
+function normalizeFlat(raw) {
+  const f = {
+    id: String(raw.id || '').trim(),
+    title: String(raw.title || '').trim(),
+    purpose: /ايجار|إيجار|rent/i.test(raw.purpose) ? 'إيجار' : 'بيع',
+    type: String(raw.type || 'شقة').trim() || 'شقة',
+    price: toNumber(raw.price),
+    area: toNumber(raw.area),
+    rooms: toNumber(raw.rooms),
+    baths: toNumber(raw.baths),
+    floor: toNumber(raw.floor),
+    district: String(raw.district || '').trim(),
+    address: String(raw.address || '').trim(),
+    lat: toNumber(raw.lat),
+    lng: toNumber(raw.lng),
+    mapsUrl: safeMapsUrl(raw.mapsUrl),
+    description: String(raw.description || '').trim(),
+    images: Array.isArray(raw.images) ? raw.images : splitImages(raw.images),
+    phone: String(raw.phone || '').trim(),
+    whatsapp: String(raw.whatsapp || '').trim(),
+    status: String(raw.status || 'متاح').trim() || 'متاح',
+    featured: /^(نعم|true|1|yes|مميز)$/i.test(String(raw.featured || '').trim()),
+    created: String(raw.created || '').trim()
+  };
+  if (!f.id) f.id = 'A-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  return f;
+}
+
+function csvToFlats(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) return [];
+  const map = mapHeaders(rows[0]);
+  const flats = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const raw = {};
+    Object.keys(map).forEach(field => {
+      raw[field] = map[field] > -1 ? r[map[field]] : '';
+    });
+    if (!raw.title && !raw.price) continue;
+    flats.push(normalizeFlat(raw));
+  }
+  return flats;
+}
+
+/* ---------- تنسيق ---------- */
+function formatPrice(flat) {
+  const n = Number(flat.price || 0);
+  const cur = (window.CONFIG && CONFIG.currency) || 'ج.م';
+  const txt = n.toLocaleString('en-US');
+  return flat.purpose === 'إيجار' ? txt + ' ' + cur + ' / شهر' : txt + ' ' + cur;
+}
+
+function formatShortPrice(n) {
+  n = Number(n || 0);
+  if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + ' مليون';
+  if (n >= 1000) return Math.round(n / 1000) + ' ألف';
+  return String(n);
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function waNumber(flat) {
+  const raw = (flat && flat.whatsapp) || (window.CONFIG && CONFIG.whatsapp) || '';
+  return String(raw).replace(/[^\d]/g, '');
+}
+
+function waLink(flat) {
+  const num = waNumber(flat);
+  const priceTxt = formatPrice(flat);
+  const lines = [
+    'السلام عليكم، أنا مهتم بالعقار:',
+    '🏠 ' + flat.title,
+    '💰 ' + priceTxt,
+    flat.area ? '📐 ' + flat.area + ' متر' : '',
+    flat.rooms ? '🛏 ' + flat.rooms + ' غرف / 🚿 ' + flat.baths + ' حمام' : '',
+    flat.district ? '📍 ' + flat.district : '',
+    'كود العقار: ' + flat.id
+  ].filter(Boolean);
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+/* ---------- تخزين ---------- */
+const Store = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+    catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ---------- توست ---------- */
+function toast(msg, kind) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    document.body.appendChild(el);
+  }
+  el.className = 'toast show ' + (kind || '');
+  el.textContent = msg;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast'; }, 3200);
+}
+
+;
+/* بيانات تجريبية — بتظهر لو الشيت لسه مش متوصل */
+window.DEMO_FLATS = [
+ {
+  "id": "A-101",
+  "title": "شقة 165م تشطيب سوبر لوكس بالحي الأول — الشيخ زايد",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 4850000,
+  "area": 165,
+  "rooms": 3,
+  "baths": 2,
+  "floor": 3,
+  "district": "الشيخ زايد",
+  "address": "الحي الأول، الشيخ زايد، الجيزة",
+  "lat": 30.0131,
+  "lng": 30.9805,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.0131,30.9805",
+  "description": "شقة بالدور الثالث بمصعد، 3 غرف نوم منهم ماستر بحمام خاص، ريسيبشن 45م، مطبخ أمريكي، تشطيب سوبر لوكس. الشارع هادي وقريبة من الخدمات والمدارس. استلام فوري، وقابلة للتقسيط على سنتين.",
+  "images": [
+   "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-10"
+ },
+ {
+  "id": "A-102",
+  "title": "شقة 120م مفروشة للإيجار — المهندسين",
+  "purpose": "إيجار",
+  "type": "شقة",
+  "price": 18000,
+  "area": 120,
+  "rooms": 2,
+  "baths": 2,
+  "floor": 5,
+  "district": "المهندسين",
+  "address": "شارع جامعة الدول العربية، المهندسين، الجيزة",
+  "lat": 30.0561,
+  "lng": 31.2,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.0561,31.2",
+  "description": "شقة مفروشة بالكامل للإيجار السنوي، غرفتين نوم وريسيبشن كبير، مطبخ مجهز وتكييفات في كل الغرف. الدور الخامس بمصعد، قريبة من مترو البحوث وكل الخدمات.",
+  "images": [
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-11"
+ },
+ {
+  "id": "A-103",
+  "title": "فيلا 320م مستقلة بجنينة — الحي المتميز، 6 أكتوبر",
+  "purpose": "بيع",
+  "type": "فيلا",
+  "price": 12500000,
+  "area": 320,
+  "rooms": 5,
+  "baths": 4,
+  "floor": 0,
+  "district": "6 أكتوبر",
+  "address": "الحي المتميز، 6 أكتوبر، الجيزة",
+  "lat": 29.9726,
+  "lng": 30.938,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.9726,30.938",
+  "description": "فيلا مستقلة على 3 أدوار، 5 غرف نوم، جنينة وجراج لعربيتين، ريسيبشن مزدوج، تشطيب كامل. الشارع واسع وقريب من الأكسبو والمدارس الدولية.",
+  "images": [
+   "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-12"
+ },
+ {
+  "id": "A-104",
+  "title": "شقة 140م بحري بالدور الرابع — حدائق أكتوبر",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 3200000,
+  "area": 140,
+  "rooms": 3,
+  "baths": 2,
+  "floor": 4,
+  "district": "حدائق أكتوبر",
+  "address": "الحي السابع، حدائق أكتوبر، الجيزة",
+  "lat": 29.954,
+  "lng": 30.896,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.954,30.896",
+  "description": "شقة بحري 140م، 3 غرف نوم وريسيبشن وحمامين، تشطيب لوكس، قريبة من الخدمات والمحور. سعر مناسب للأسرة الصغيرة، وممكن التقسيط.",
+  "images": [
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-13"
+ },
+ {
+  "id": "A-105",
+  "title": "مكتب إداري 90م للإيجار — مول العرب، 6 أكتوبر",
+  "purpose": "إيجار",
+  "type": "مكتب",
+  "price": 25000,
+  "area": 90,
+  "rooms": 0,
+  "baths": 1,
+  "floor": 2,
+  "district": "6 أكتوبر",
+  "address": "مول العرب، 6 أكتوبر، الجيزة",
+  "lat": 29.999,
+  "lng": 30.933,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.999,30.933",
+  "description": "مكتب إداري تشطيب كامل بالدور الثاني، استقبال وغرفتين وحمام، تكييف مركزي. مناسب لشركة صغيرة أو مكتب محاسبة، وفي مكان حيوي بمواقف.",
+  "images": [
+   "https://images.unsplash.com/photo-1742630394132-cbd951f7d924?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-14"
+ },
+ {
+  "id": "A-106",
+  "title": "شقة 200م بانوراما — الحي الأول، 6 أكتوبر",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 5600000,
+  "area": 200,
+  "rooms": 4,
+  "baths": 3,
+  "floor": 6,
+  "district": "6 أكتوبر",
+  "address": "الحي الأول، 6 أكتوبر، الجيزة",
+  "lat": 29.98,
+  "lng": 30.93,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.98,30.93",
+  "description": "شقة بانوراما 200م بالدور السادس، 4 غرف نوم، ريسيبشن واسع بإطلالة مفتوحة، 3 حمامات، تشطيب سوبر لوكس وغرفة خادمة.",
+  "images": [
+   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-15"
+ },
+ {
+  "id": "A-107",
+  "title": "شقة 110م للإيجار قانون جديد — الشيخ زايد",
+  "purpose": "إيجار",
+  "type": "شقة",
+  "price": 14000,
+  "area": 110,
+  "rooms": 2,
+  "baths": 2,
+  "floor": 2,
+  "district": "الشيخ زايد",
+  "address": "الحي الثالث، الشيخ زايد، الجيزة",
+  "lat": 30.02,
+  "lng": 30.97,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.02,30.97",
+  "description": "شقة تشطيب جديد للإيجار السنوي، غرفتين وريسيبشن، مطبخ ومنافع، دور ثاني بمصعد. قريبة من سوق الحي ومحطات المواصلات.",
+  "images": [
+   "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-16"
+ },
+ {
+  "id": "A-108",
+  "title": "محل 45م على شارع رئيسي — الحي المتميز",
+  "purpose": "إيجار",
+  "type": "محل",
+  "price": 35000,
+  "area": 45,
+  "rooms": 0,
+  "baths": 1,
+  "floor": 0,
+  "district": "6 أكتوبر",
+  "address": "الحي المتميز، 6 أكتوبر، الجيزة",
+  "lat": 29.97,
+  "lng": 30.94,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.97,30.94",
+  "description": "محل بواجهة 6 متر على شارع رئيسي، مناسب لصيدلية أو سوبر ماركت أو مطعم. تشطيب أساسي وجاهز لبدء النشاط.",
+  "images": [
+   "https://images.unsplash.com/photo-1690951842656-d236dd4b7960?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-17"
+ },
+ {
+  "id": "A-109",
+  "title": "أرض 400م سكني — بيفرلي هيلز الشيخ زايد",
+  "purpose": "بيع",
+  "type": "أرض",
+  "price": 9600000,
+  "area": 400,
+  "rooms": 0,
+  "baths": 0,
+  "floor": 0,
+  "district": "الشيخ زايد",
+  "address": "بيفرلي هيلز، الشيخ زايد، الجيزة",
+  "lat": 30.005,
+  "lng": 30.99,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.005,30.99",
+  "description": "قطعة أرض سكنية 400م على ناصية، مرافق كاملة وأوراق سليمة وجاهزة للبناء. فرصة للسكن أو الاستثمار.",
+  "images": [
+   "https://images.unsplash.com/photo-1693530369206-aeb0ad809918?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-18"
+ },
+ {
+  "id": "A-110",
+  "title": "دوبلكس 230م بجنينة خاصة — الشيخ زايد",
+  "purpose": "بيع",
+  "type": "دوبلكس",
+  "price": 7200000,
+  "area": 230,
+  "rooms": 4,
+  "baths": 3,
+  "floor": 1,
+  "district": "الشيخ زايد",
+  "address": "الحي الخامس، الشيخ زايد، الجيزة",
+  "lat": 30.01,
+  "lng": 30.965,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.01,30.965",
+  "description": "دوبلكس أرضي وأول بجنينة خاصة 60م، 4 غرف نوم، ريسيبشن مزدوج، تشطيب سوبر لوكس، جراج. مناسب لأسرة كبيرة.",
+  "images": [
+   "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-10"
+ }
+];
+
+;
+/* =========================================================
+   طبقة البيانات — بتقرأ من جوجل شيت وبتكتب في Apps Script
+   ========================================================= */
+
+
+;
+/* =========================================================
+   الموقع العام
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const C = window.CONFIG || {};
+  let ALL = [];
+  let VIEW = [];
+  let map = null;
+  let markers = {};
+  let detailMap = null;
+  let currentFlat = null;
+  let gi = 0;
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#f1ece1"/><g fill="none" stroke="#cbbfa6" stroke-width="6"><path d="M300 300 400 210l100 90"/><path d="M330 292v70h140v-70"/></g></svg>'
+  );
+
+  /* ---------------- إعدادات على الصفحة ---------------- */
+  function applyConfig() {
+    $$('[data-site-name]').forEach(el => el.textContent = C.siteName || 'مكتب عقاري');
+    $$('[data-site-tagline]').forEach(el => el.textContent = C.tagline || '');
+    $$('[data-phone]').forEach(el => el.textContent = C.phone || '');
+    $$('[data-address]').forEach(el => el.textContent = C.address || '');
+    $$('[data-hours]').forEach(el => el.textContent = C.hours || '');
+    $$('[data-tel]').forEach(el => el.setAttribute('href', 'tel:' + String(C.phone || '').replace(/\s/g, '')));
+    $('#year').textContent = new Date().getFullYear();
+    $('#verLabel').textContent = C.version || 'v1.0';
+    document.title = (C.siteName || 'مكتب عقاري') + ' — ' + (C.tagline || '');
+
+    const generic = 'https://wa.me/' + String(C.whatsapp || '').replace(/[^\d]/g, '') +
+      '?text=' + encodeURIComponent('السلام عليكم، بتواصل معاكم من الموقع وأنا مهتم بالعقارات المعروضة.');
+    $$('[data-wa-generic]').forEach(a => a.setAttribute('href', generic));
+    $$('[data-social]').forEach(el => {
+      const url = (C.social || {})[el.getAttribute('data-social')];
+      if (url) el.setAttribute('href', url); else el.remove();
+    });
+    $$('.footer-social').forEach(box => { if (!box.children.length) box.remove(); });
+  }
+
+  /* ---------------- الرسم ---------------- */
+function waLink(flat) {
+  const num = waNumber(flat);
+  const lines = [
+    'السلام عليكم، أنا مهتم بالوحدة رقم ' + flat.id,
+    'ممكن تبعتولي تفاصيلها والفيديوهات؟'
+  ];
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+  function statusBadge(f) {
+    if (!f.status || f.status === 'متاح') return '';
+    return '<span class="badge status-' + escapeHtml(f.status.replace(/\s/g, '-')) + '">' + escapeHtml(f.status) + '</span>';
+  }
+
+  function cardHtml(f) {
+    const img = f.images[0] || PLACEHOLDER;
+    return `
+      <article class="card" data-id="${escapeHtml(f.id)}">
+        <div class="card-media" data-open>
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(f.title)}" loading="lazy" onerror="this.src='${PLACEHOLDER}'">
+          <div class="card-badges">
+            <span class="badge cat">${escapeHtml(f.type)}</span>
+            <span class="badge gold">${escapeHtml(f.purpose)}</span>
+            ${f.featured ? '<span class="badge">مميز</span>' : ''}
+            ${statusBadge(f)}
+          </div>
+          <div class="card-code">كود ${escapeHtml(f.id)}</div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-open>${escapeHtml(f.type)} — كود ${escapeHtml(f.id)}</h3>
+          <p class="card-loc">باقي التفاصيل (السعر والموقع والفيديوهات) بنبعتها على واتساب</p>
+          <div class="card-specs">
+            <span><svg viewBox="0 0 24 24" class="ico"><path d="M4 20V6h16v14M4 12h16M9 20v-4h6v4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>${f.area} م²</span>
+            ${f.rooms>0?`<span><svg viewBox="0 0 24 24" class="ico"><path d="M3 18v-5h18v5M6 13V9h12v4M6 18v2M18 18v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>${f.rooms} غرف</span>`:''}
+            ${f.baths>0?`<span><svg viewBox="0 0 24 24" class="ico"><path d="M12 3.5c3 3.6 5 6.1 5 8.6a5 5 0 0 1-10 0c0-2.5 2-5 5-8.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>${f.baths}</span>`:''}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline" data-open>التفاصيل</button>
+            <a class="btn btn-wa" href="${waLink(f)}" target="_blank" rel="noopener" aria-label="واتساب">
+              <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function render() {
+    const grid = $('#flatsGrid');
+    grid.innerHTML = VIEW.map(cardHtml).join('');
+    $('#flatsEmpty').hidden = VIEW.length > 0;
+    grid.querySelectorAll('.card').forEach((el, i) => {
+      el.style.animationDelay = Math.min(i * 60, 420) + 'ms';
+      el.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        openDetail(el.dataset.id);
+      });
+    });
+    renderMapList();
+  }
+
+  /* ---------------- الفلترة ---------------- */
+  function applyFilters() {
+    const purpose = $('#fPurpose').value;
+    const type = $('#fType').value;
+    const district = $('#fDistrict').value;
+    const q = $('#fQuery').value.trim();
+    const sort = $('#sortBy').value;
+
+    VIEW = ALL.filter(f => {
+      if (f.status === 'مخفي') return false;
+      if (purpose && f.purpose !== purpose) return false;
+      if (type && f.type !== type) return false;
+      if (district && f.district !== district) return false;
+      if (q) {
+        const hay = [f.title, f.description, f.district, f.address, f.type].join(' ').toLowerCase();
+        if (!q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+      }
+      return true;
+    });
+
+    if (sort === 'area-desc') VIEW.sort((a, b) => b.area - a.area);
+    else VIEW.sort((a, b) => String(b.created).localeCompare(String(a.created)));
+
+    render();
+    updateMap();
+  }
+
+  function fillDistricts() {
+    const sel = $('#fDistrict');
+    const districts = Array.from(new Set(ALL.map(f => f.district).filter(Boolean))).sort();
+    sel.innerHTML = '<option value="">كل المناطق</option>' +
+      districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+  }
+
+  /* ---------------- الفئات ---------------- */
+  const CAT_ORDER = ['شقة', 'فيلا', 'دوبلكس', 'مكتب', 'محل', 'أرض'];
+
+  function categories() {
+    const used = Array.from(new Set(ALL.map(f => String(f.type || '').trim()).filter(Boolean)));
+    used.sort((a, b) => {
+      const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      const va = ia < 0 ? 99 : ia, vb = ib < 0 ? 99 : ib;
+      return va - vb || a.localeCompare(b, 'ar');
+    });
+    return used;
+  }
+
+  function fillCategories() {
+    const cats = categories();
+    const sel = $('#fType');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">كل الفئات</option>' +
+      cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    sel.value = cats.indexOf(cur) > -1 ? cur : '';
+
+    const box = $('#catChips');
+    if (!box) return;
+    box.innerHTML = '<button class="chip active" data-cat="">كل الفئات</button>' +
+      cats.map(c => `<button class="chip" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+    box.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        box.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        $('#fType').value = chip.dataset.cat;
+        applyFilters();
+      });
+    });
+  }
+
+  /* ---------------- الخريطة ---------------- */
+  function initMap() {
+    if (!window.L) return;
+    map = L.map('mapCanvas', { scrollWheelZoom: false, zoomControl: true })
+      .setView(C.mapCenter || [29.99, 30.96], C.mapZoom || 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    updateMap();
+  }
+
+  function pinIcon(active) {
+    return L.divIcon({
+      className: 'pin' + (active ? ' pin-active' : ''),
+      html: '<span style="display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:' +
+        (active ? '#c8a24a' : '#0d1b2a') + ';border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35)"></span>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 26],
+      popupAnchor: [0, -24]
+    });
+  }
+
+  function updateMap() {
+    if (!map) return;
+    Object.values(markers).forEach(m => map.removeLayer(m));
+    markers = {};
+    const pts = [];
+    VIEW.forEach(f => {
+      if (!f.lat || !f.lng) return;
+      const m = L.marker([f.lat, f.lng], { icon: pinIcon(false), title: f.title }).addTo(map);
+      m.bindPopup(
+        '<div style="min-width:170px">' +
+        '<img src="' + escapeHtml(f.images[0] || PLACEHOLDER) + '" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:6px">' +
+        '<b style="font-size:.85rem">' + escapeHtml(f.type) + ' — كود ' + escapeHtml(f.id) + '</b><br>' +
+        '<span style="color:#8a6d24;font-weight:700;font-size:.8rem">كود ' + escapeHtml(f.id) + '</span><br>' +
+        '<button class="popup-btn" data-popup-id="' + escapeHtml(f.id) + '">التفاصيل</button></div>'
+      );
+      m.on('popupopen', () => {
+        const b = document.querySelector('[data-popup-id="' + f.id + '"]');
+        if (b) b.onclick = () => openDetail(f.id);
+      });
+      markers[f.id] = m;
+      pts.push([f.lat, f.lng]);
+    });
+    if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 13 });
+    else if (pts.length === 1) map.setView(pts[0], 13);
+  }
+
+  function renderMapList() {
+    const ul = $('#mapList');
+    const items = VIEW.filter(f => f.lat && f.lng);
+    if (!items.length) {
+      ul.innerHTML = '<li style="color:#6b7a89;font-size:.85rem">مفيش وحدات بموقع محدد.</li>';
+      return;
+    }
+    ul.innerHTML = items.map(f => `
+      <li><button data-mapid="${escapeHtml(f.id)}">
+        <img src="${escapeHtml(f.images[0] || PLACEHOLDER)}" alt="" onerror="this.src='${PLACEHOLDER}'">
+        <span><span class="ml-t">${escapeHtml(f.type)} — كود ${escapeHtml(f.id)}</span><span class="ml-p">${f.area} م²</span></span>
+      </button></li>`).join('');
+    ul.querySelectorAll('[data-mapid]').forEach(b => {
+      b.onclick = () => {
+        const f = ALL.find(x => x.id === b.dataset.mapid);
+        if (!f || !map) return;
+        map.setView([f.lat, f.lng], 14);
+        markers[f.id] && markers[f.id].openPopup();
+        $$('#mapList button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      };
+    });
+  }
+
+  /* ---------------- تفاصيل الوحدة ---------------- */
+  function openDetail(id) {
+    const f = ALL.find(x => x.id === id);
+    if (!f) return;
+    currentFlat = f;
+    gi = 0;
+
+    const imgs = f.images.length ? f.images : [PLACEHOLDER];
+    $('#galleryTrack').innerHTML = imgs.map(src =>
+      `<img src="${escapeHtml(src)}" alt="${escapeHtml(f.title)}" onerror="this.src='${PLACEHOLDER}'">`).join('');
+    $('#gDots').innerHTML = imgs.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
+    $('#gPrev').style.display = imgs.length > 1 ? '' : 'none';
+    $('#gNext').style.display = imgs.length > 1 ? '' : 'none';
+
+    $('#dPurpose').textContent = f.purpose;
+    $('#dType').textContent = f.type;
+    $('#dTitle').textContent = f.type + ' — كود ' + f.id;
+    $('#dAddress').textContent = 'الموقع التفصيلي بيتبعت على واتساب';
+    $('#dPrice').innerHTML = 'السعر والتفاصيل على واتساب';
+    $('#dDesc').textContent = 'الصور دي للوحدة رقم ' + f.id + '. ابعتلنا الكود على واتساب والمكتب هيبعتلك السعر والموقع التفصيلي والفيديوهات.';
+    $('#dCode').textContent = f.id;
+
+    const specs = [
+      [f.area, 'متر مربع'],
+      [f.rooms, 'غرف نوم'],
+      [f.baths, 'حمام'],
+      [f.floor ? f.floor : 'أرضي', 'الدور']
+    ];
+    $('#dSpecs').innerHTML = specs.filter(s => isNaN(Number(s[0])) || Number(s[0]) !== 0).map(s => `<li><b>${escapeHtml(String(s[0]))}</b><span>${s[1]}</span></li>`).join('');
+
+    $('#dWa').href = waLink(f);
+    const mapsHref = safeMapsUrl(f.mapsUrl);
+    const mapsBtn = $('#dMapsBtn');
+    if (mapsBtn) {
+      if (mapsHref) { mapsBtn.href = mapsHref; mapsBtn.hidden = false; }
+      else { mapsBtn.hidden = true; mapsBtn.removeAttribute('href'); }
+    }
+    $('#dCall').href = 'tel:' + String(f.phone || C.phone || '').replace(/\s/g, '');
+
+    const box = $('#detail');
+    box.hidden = false;
+    document.body.classList.add('locked');
+    slideGallery(0);
+
+    setTimeout(() => {
+      if (detailMap) { detailMap.remove(); detailMap = null; }
+      if (!window.L) return;
+      const has = f.lat && f.lng;
+      const center = has ? [f.lat, f.lng] : (C.mapCenter || [29.99, 30.96]);
+      detailMap = L.map('dMap', { scrollWheelZoom: false, zoomControl: false }).setView(center, has ? 15 : 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'OSM' }).addTo(detailMap);
+      if (has) L.marker(center, { icon: pinIcon(true) }).addTo(detailMap);
+      detailMap.invalidateSize();
+    }, 120);
+  }
+
+  function slideGallery(i) {
+    const track = $('#galleryTrack');
+    const n = track.children.length;
+    if (!n) return;
+    gi = (i + n) % n;
+    track.style.transform = 'translateX(' + (gi * 100) + '%)';
+    $$('#gDots i').forEach((d, k) => d.classList.toggle('on', k === gi));
+  }
+
+  function closeDetail() {
+    $('#detail').hidden = true;
+    document.body.classList.remove('locked');
+    if (detailMap) { detailMap.remove(); detailMap = null; }
+  }
+
+  /* ---------------- نموذج العميل ---------------- */
+  const LEAD_KEY = 'aqar_lead_v1';
+
+  function openGate() {
+    const gate = $('#leadGate');
+    gate.hidden = false;
+    document.body.classList.add('locked');
+    setTimeout(() => $('#leadName').focus(), 300);
+  }
+
+  function closeGate() {
+    $('#leadGate').hidden = true;
+    document.body.classList.remove('locked');
+  }
+
+  function validPhone(v) {
+    const digits = v.replace(/[^\d]/g, '').replace(/^20/, '0');
+    return /^01[0125]\d{8}$/.test(digits);
+  }
+
+  function setupGoogleGate() {
+    const block = $('#gBlock');
+    if (!Data.isLive()) { if (block) block.hidden = true; return; }
+    const btn = $('#gSignIn');
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        const u = await Data.signInGoogle();
+        $('#gState').textContent = 'متصل: ' + (u.email || '');
+        if (!$('#leadName').value) $('#leadName').value = u.displayName || '';
+        btn.textContent = 'متصل ✓';
+      } catch (e) {
+        $('#gState').textContent = e.message || 'مش قادر أسجل الدخول';
+      } finally { btn.disabled = false; }
+    };
+    Data.onChange(u => {
+      if (u) {
+        $('#gState').textContent = 'متصل: ' + (u.email || '');
+        if (!$('#leadName').value) $('#leadName').value = u.displayName || '';
+      }
+    });
+  }
+
+  function setupLeadForm() {
+    const form = $('#leadForm');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (Data.isLive() && !Data.currentUser()) {
+        $('#gState').textContent = 'سجّل الدخول بحساب جوجل الأول عشان بياناتك توصل للمكتب.';
+        return;
+      }
+      const name = $('#leadName').value.trim();
+      const phone = $('#leadPhone').value.trim();
+      let ok = true;
+      const errName = $('[data-err="name"]');
+      const errPhone = $('[data-err="phone"]');
+
+      if (name.length < 3) { errName.textContent = 'اكتب اسمك بالكامل'; $('#leadName').classList.add('invalid'); ok = false; }
+      else { errName.textContent = ''; $('#leadName').classList.remove('invalid'); }
+
+      if (!validPhone(phone)) { errPhone.textContent = 'رقم موبايل مصري صح (11 رقم)'; $('#leadPhone').classList.add('invalid'); ok = false; }
+      else { errPhone.textContent = ''; $('#leadPhone').classList.remove('invalid'); }
+
+      if (!ok) return;
+
+      const btn = $('#leadSubmit');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'بنحفظ بياناتك…';
+
+      const lead = {
+        name,
+        phone,
+        intent: $('#leadIntent').value,
+        area: $('#leadArea').value,
+        budget: $('#leadBudget').value,
+        source: 'بوابة الدخول',
+        page: location.pathname
+      };
+
+      const saved = await Data.addLead(lead);
+      Store.set(LEAD_KEY, { name, phone, at: Date.now(), existing: !!(saved && saved.existing) });
+
+      $('#leadHello').textContent = name.split(' ')[0];
+      form.hidden = true;
+      $('#leadDone').hidden = false;
+      setTimeout(() => { closeGate(); }, 1100);
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'دخول الموقع';
+    });
+  }
+
+  /* ---------------- حركات ---------------- */
+  function setupReveal() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12 });
+    $$('.reveal').forEach(el => io.observe(el));
+  }
+
+  function setupCounters() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const target = parseInt(el.dataset.count, 10) || 0;
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const tick = () => {
+          cur = Math.min(target, cur + step);
+          el.textContent = cur + (target > 100 ? '+' : '');
+          if (cur < target) requestAnimationFrame(tick);
+        };
+        tick();
+        io.unobserve(el);
+      });
+    }, { threshold: .6 });
+    $$('[data-count]').forEach(el => io.observe(el));
+  }
+
+  function setupHeader() {
+    const header = $('#siteHeader');
+    const nav = $('#mainNav');
+    const burger = $('#burger');
+
+    const onScroll = () => {
+      header.classList.toggle('solid', window.scrollY > 40);
+      const y = window.scrollY + 120;
+      let active = 'home';
+      $$('section[id]').forEach(s => { if (s.offsetTop <= y) active = s.id; });
+      $$('#mainNav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    burger.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    $$('#mainNav a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+    }));
+  }
+
+  function setupControls() {
+    ['#fPurpose', '#fType', '#fDistrict', '#sortBy'].forEach(sel => {
+      $(sel).addEventListener('change', () => {
+        if (sel === '#fPurpose') {
+          $$('#purposeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.purpose === $(sel).value));
+        }
+        if (sel === '#fType') {
+          $$('#catChips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === $(sel).value));
+        }
+        applyFilters();
+      });
+    });
+    let t;
+    $('#fQuery').addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(applyFilters, 220);
+    });
+    $('#searchBtn').addEventListener('click', () => {
+      applyFilters();
+      document.getElementById('flats').scrollIntoView({ behavior: 'smooth' });
+    });
+    $$('#purposeChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        $$('#purposeChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        $('#fPurpose').value = chip.dataset.purpose;
+        applyFilters();
+      });
+    });
+    $('#gPrev').onclick = () => slideGallery(gi - 1);
+    $('#gNext').onclick = () => slideGallery(gi + 1);
+    $$('[data-close-detail]').forEach(el => el.onclick = closeDetail);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!$('#detail').hidden) closeDetail();
+      }
+      if (!$('#detail').hidden) {
+        if (e.key === 'ArrowRight') slideGallery(gi - 1);
+        if (e.key === 'ArrowLeft') slideGallery(gi + 1);
+      }
+    });
+    // swipe
+    let x0 = null;
+    const gal = $('#gallery');
+    gal.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    gal.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) slideGallery(gi + (dx > 0 ? -1 : 1));
+      x0 = null;
+    });
+  }
+
+  /* ---------------- الإقلاع ---------------- */
+  async function boot() {
+    applyConfig();
+    setupHeader();
+    setupReveal();
+    setupCounters();
+    setupLeadForm();
+    setupGoogleGate();
+    setupControls();
+
+    const { flats, source } = await Data.loadFlats();
+    ALL = flats;
+    const labels = { firestore: 'بيانات مباشرة من Firebase', sheet: 'بيانات من جوجل شيت', api: 'بيانات مباشرة', demo: 'وضع تجريبي' };
+    $('#dataSource').textContent = labels[source] || '';
+
+    fillDistricts();
+    fillCategories();
+    applyFilters();
+    initMap();
+
+    // بوابة البيانات: تظهر مرة واحدة لكل زائر
+    const saved = Store.get(LEAD_KEY, null);
+    if (!saved) setTimeout(openGate, 700);
+    Data.flushLeadQueue();
+
+    // تحديث تلقائي كل 3 دقايق لو الشيت متوصل
+    if (Data.hasSheet()) {
+      setInterval(async () => {
+        try {
+          const r = await Data.loadFlats();
+          ALL = r.flats;
+          fillDistricts();
+          fillCategories();
+          applyFilters();
+        } catch (e) {}
+      }, 180000);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+</body>
+</html>
