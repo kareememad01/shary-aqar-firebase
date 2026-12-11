@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1b2a" />
+<meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة الإدارة — شاري عقار</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwZDFiMmEiLz4KICA8cGF0aCBkPSJNMTIgMzQgMzIgMTZsMjAgMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5Yjk2YSIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xOSAzMXYxOWg5VjM5aDh2MTFoOVYzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDliOTZhIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* خطوط الموقع — مستضافة محليًا (مفيش اعتماد على جوجل فونتس وقت الفتح) */
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   لوحة الإدارة
+   ========================================================= */
+:root {
+  --navy: #0a2a4a;
+  --navy-2: #103a63;
+  --gold: #c8a24a;
+  --gold-2: #e2c27c;
+  --gold-soft: #f7efdc;
+  --cream: #f6f3ed;
+  --ink: #16232f;
+  --muted: #6b7a89;
+  --line: #e6dfd2;
+  --ok: #1f9d6b;
+  --danger: #c0392b;
+  --warn: #b7791f;
+  --ff: 'Tajawal', system-ui, sans-serif;
+  --ff-display: 'Cairo', 'Tajawal', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; font-family: var(--ff); background: var(--cream); color: var(--ink);
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--ff-display); margin: 0 0 .4em; line-height: 1.3; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { max-width: 100%; display: block; }
+code { background: #eef1f4; padding: .1rem .35rem; border-radius: 5px; font-size: .8em; direction: ltr; display: inline-block; unicode-bidi: embed; word-break: break-all; }
+.info-box li code { display: block; margin-top: .35rem; padding: .45rem .6rem; background: #f2f4f7; border-radius: 8px; text-align: left; line-height: 1.5; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .7rem 1.2rem; border-radius: 12px; border: 1.5px solid transparent;
+  font-weight: 700; font-size: .92rem; transition: transform .15s, box-shadow .15s, background .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.97); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #b98f35); color: #1a1204; box-shadow: 0 6px 18px rgba(200,162,74,.3); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--navy); }
+.btn-danger { background: #fdecea; color: var(--danger); border-color: #f6d0cb; }
+.btn-sm { padding: .5rem .9rem; font-size: .84rem; }
+.btn-block { width: 100%; }
+.muted { color: var(--muted); font-size: .87rem; margin: 0; }
+
+/* ---------- Login ---------- */
+.login-wrap {
+  min-height: 100vh; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1.2rem;
+  background: radial-gradient(120% 100% at 50% 0%, #1d3a56 0%, #0d1b2a 55%, #081420 100%);
+}
+.login-card {
+  width: min(400px, 100%); background: #fff; border-radius: 22px; padding: 2rem 1.6rem 1.5rem;
+  box-shadow: 0 30px 70px rgba(0,0,0,.35); text-align: center;
+  animation: pop .5s cubic-bezier(.2,.9,.25,1.05) both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
+.login-mark {
+  width: 58px; height: 58px; border-radius: 18px; margin: 0 auto .9rem; display: grid; place-items: center;
+  background: linear-gradient(140deg, rgba(200,162,74,.2), rgba(200,162,74,.05));
+  border: 1px solid rgba(200,162,74,.4); color: #a9852f;
+}
+.login-mark svg { width: 32px; height: 32px; }
+.login-card h1 { font-size: 1.25rem; }
+.login-card > p { font-size: .87rem; color: var(--muted); margin-bottom: 1.2rem; }
+.lf { text-align: start; margin-bottom: .6rem; }
+.lf label { font-size: .78rem; font-weight: 700; display: block; margin-bottom: .3rem; }
+.lf input {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: .8rem .9rem;
+  font-family: inherit; font-size: 1rem; background: var(--cream);
+}
+.lf input:focus { outline: none; border-color: var(--gold); background: #fff; }
+.login-err { color: var(--danger); font-size: .82rem; min-height: 1.2rem; margin: .2rem 0 .6rem; }
+.login-back { display: inline-block; margin-top: 1rem; font-size: .82rem; color: var(--muted); }
+
+/* ---------- App shell ---------- */
+.app { min-height: 100vh; min-height: 100vh; min-height: 100svh; padding-bottom: 2rem; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem 1rem; background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 60;
+  padding-top: calc(.8rem + env(safe-area-inset-top));
+}
+.topbar-brand { display: flex; align-items: center; gap: .7rem; }
+.tm { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(200,162,74,.15); border: 1px solid rgba(200,162,74,.4); color: var(--gold-2); }
+.tm svg { width: 24px; height: 24px; }
+.topbar-brand strong { font-family: var(--ff-display); font-size: .98rem; display: block; }
+.topbar-brand small { font-size: .72rem; color: rgba(255,255,255,.6); }
+.topbar-actions { display: flex; gap: .4rem; }
+.topbar .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #fff; }
+.topbar .btn-ghost:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.3); }
+@media (max-width: 480px) { .topbar-brand small { display: none; } .topbar .btn-sm { padding: .45rem .6rem; font-size: .78rem; } }
+
+.banner {
+  background: #fff6e0; color: #7a5a10; border-bottom: 1px solid #f0e0b8;
+  padding: .65rem 1rem; font-size: .82rem; text-align: center;
+  position: sticky; top: calc(66px + env(safe-area-inset-top)); z-index: 55;
+}
+
+.tabs {
+  display: flex; gap: .3rem; overflow-x: auto; padding: .6rem .8rem; background: #fff;
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  display: inline-flex; align-items: center; gap: .4rem; border: 0; background: transparent;
+  padding: .55rem .9rem; border-radius: 10px; font-weight: 700; font-size: .88rem; color: var(--muted);
+  white-space: nowrap; transition: background .18s, color .18s;
+}
+.tab svg { width: 18px; height: 18px; }
+.tab.active { background: var(--gold-soft); color: #7a5a10; }
+.tab .count {
+  background: var(--navy); color: #fff; border-radius: 999px; font-size: .7rem;
+  padding: .05rem .45rem; font-weight: 700;
+}
+.tab.active .count { background: #7a5a10; }
+
+.content { width: min(1080px, 100% - 1.6rem); margin: 1.1rem auto 0; }
+.panel { animation: fadeUp .35s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.panel-head h2 { font-size: 1.2rem; margin-bottom: .1rem; }
+.head-actions { display: flex; gap: .4rem; }
+
+.mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-bottom: 1rem; }
+@media (min-width: 620px) { .mini-stats { grid-template-columns: repeat(4, 1fr); } }
+.ms {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem;
+}
+.ms b { display: block; font-family: var(--ff-display); font-size: 1.35rem; }
+.ms span { font-size: .76rem; color: var(--muted); }
+
+.search-row { margin-bottom: .9rem; }
+.search-row input {
+  width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+  padding: .75rem .9rem; font-family: inherit; font-size: .95rem;
+}
+.search-row input:focus { outline: none; border-color: var(--gold); }
+
+/* ---------- Flat list ---------- */
+.flat-list { display: grid; gap: .7rem; }
+.flat-row {
+  display: grid; grid-template-columns: 92px 1fr auto; gap: .8rem; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: .6rem;
+  transition: box-shadow .2s, border-color .2s;
+}
+.flat-row:hover { box-shadow: 0 8px 24px rgba(13,27,42,.08); border-color: #dfd5c0; }
+.flat-row img { width: 92px; height: 72px; object-fit: cover; border-radius: 11px; background: var(--cream); }
+.fr-title { font-weight: 700; font-size: .92rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fr-meta { font-size: .78rem; color: var(--muted); display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .2rem; }
+.pill { font-size: .7rem; font-weight: 700; padding: .12rem .5rem; border-radius: 999px; background: #eef1f4; color: #445262; }
+.pill.gold { background: var(--gold-soft); color: #7a5a10; }
+.pill.ok { background: #e6f6ee; color: #157a53; }
+.pill.warn { background: #fdf3e0; color: var(--warn); }
+.pill.off { background: #f0f0f0; color: #777; }
+.fr-actions { display: flex; gap: .35rem; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff;
+  display: grid; place-items: center; color: var(--ink); transition: all .18s;
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { border-color: var(--navy); background: var(--cream); }
+.icon-btn.del:hover { border-color: #f0c9c4; background: #fdecea; color: var(--danger); }
+@media (max-width: 520px) {
+  .flat-row { grid-template-columns: 74px 1fr; }
+  .flat-row img { width: 74px; height: 66px; }
+  .fr-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+.empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: 16px; }
+
+/* ---------- Form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+.fg { display: flex; flex-direction: column; gap: .3rem; }
+.fg.full { grid-column: 1 / -1; }
+.fg label { font-size: .78rem; font-weight: 700; }
+.fg label span { color: var(--danger); }
+.fg input, .fg select, .fg textarea {
+  border: 1.5px solid var(--line); border-radius: 11px; padding: .7rem .8rem; font-family: inherit;
+  font-size: .95rem; background: var(--cream); color: var(--ink); width: 100%;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--gold); background: #fff; }
+.fg textarea { resize: vertical; }
+.hint { font-size: .75rem; color: var(--muted); margin: 0 0 .3rem; }
+
+.switch { position: relative; display: inline-block; width: 50px; height: 28px; margin-top: .35rem; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: #d8d3c8; border-radius: 999px; transition: background .2s; }
+.switch span::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 3px; inset-inline-start: 3px; transition: transform .2s; }
+.switch input:checked + span { background: var(--gold); }
+.switch input:checked + span::after { transform: translateX(-22px); }
+
+.uploader .drop {
+  width: 100%; border: 2px dashed #ddd4c2; background: var(--cream); border-radius: 14px;
+  padding: 1.2rem 1rem; display: flex; flex-direction: column; align-items: center; gap: .2rem;
+  color: var(--muted); font-size: .8rem; transition: border-color .2s, background .2s;
+}
+.uploader .drop svg { width: 26px; height: 26px; color: var(--gold); }
+.uploader .drop b { color: var(--ink); font-size: .9rem; }
+.uploader .drop:hover, .uploader .drop.drag { border-color: var(--gold); background: var(--gold-soft); }
+.thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.thumb { position: relative; width: 84px; height: 64px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb button {
+  position: absolute; top: 3px; inset-inline-end: 3px; width: 20px; height: 20px; border-radius: 50%;
+  border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: .7rem; line-height: 1; display: grid; place-items: center;
+}
+.thumb .first { position: absolute; bottom: 0; inset-inline: 0; background: rgba(200,162,74,.92); color: #1a1204; font-size: .6rem; text-align: center; font-weight: 700; }
+.url-add { display: flex; gap: .4rem; margin-top: .5rem; }
+.url-add input { flex: 1; border: 1.5px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font-family: inherit; font-size: .85rem; background: var(--cream); }
+
+.pick-map { height: 260px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: .5rem; }
+.coords { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.coords input { border: 1.5px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font-family: inherit; font-size: .85rem; background: var(--cream); }
+
+.form-actions { display: flex; gap: .5rem; flex-wrap: wrap; padding-top: .3rem; }
+.form-actions .btn { flex: 1; min-width: 140px; }
+
+/* ---------- Leads ---------- */
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.leads-table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 680px; }
+.leads-table th {
+  text-align: start; padding: .7rem .8rem; background: var(--cream); color: var(--muted);
+  font-size: .75rem; font-weight: 700; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.leads-table td { padding: .65rem .8rem; border-bottom: 1px solid #f1ece2; }
+.leads-table tr:last-child td { border-bottom: 0; }
+.leads-table a { color: #128c7e; font-weight: 700; }
+
+/* ---------- Settings ---------- */
+.status-grid { display: grid; gap: .6rem; grid-template-columns: 1fr; margin-bottom: 1rem; }
+@media (min-width: 700px) { .status-grid { grid-template-columns: repeat(3, 1fr); } }
+.status-card { display: flex; gap: .7rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; }
+.status-card .dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; flex: 0 0 auto; }
+.status-card .dot.on { background: var(--ok); box-shadow: 0 0 0 4px rgba(31,157,107,.15); }
+.status-card strong { display: block; font-size: .88rem; }
+.status-card small { font-size: .75rem; color: var(--muted); }
+.info-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; margin-bottom: .9rem; }
+.info-box h3 { font-size: 1rem; margin-bottom: .5rem; }
+.info-box ol { margin: 0 0 .6rem; padding-inline-start: 1.2rem; font-size: .86rem; }
+.info-box li { margin-bottom: .5rem; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 1.25rem; left: 50%; right: auto; transform: translate(-50%, 14px);
+  width: max-content; max-width: min(88vw, 30rem);
+  background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 14px;
+  font-size: .84rem; line-height: 1.55; text-align: center;
+  opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 1500;
+  box-shadow: 0 14px 34px rgba(0,0,0,.25);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.ok { background: var(--ok); }
+.toast.err { background: var(--danger); }
+
+.leaflet-container { font-family: var(--ff); }
+
+/* ---------------- كلمة السر: مؤشر القوة + التغيير ---------------- */
+.pw-meter {
+  height: 6px; border-radius: 999px; background: #e8e3d8; overflow: hidden; margin: .2rem 0 .5rem;
+}
+.pw-meter i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--danger); transition: width .25s ease, background .25s ease; }
+.pw-meter[data-level="2"] i { background: var(--warn); }
+.pw-meter[data-level="3"] i { background: #3f8f6a; }
+.pw-meter[data-level="4"] i { background: var(--ok); }
+.pw-hint { font-size: .78rem; color: var(--muted); margin: 0 0 .8rem; min-height: 1.1rem; }
+.pw-hint.good { color: var(--ok); font-weight: 700; }
+.pw-hint.bad { color: var(--danger); font-weight: 700; }
+.pw-change { display: grid; gap: .6rem; margin-top: .6rem; }
+@media (min-width: 760px) {
+  .pw-change { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; }
+  .pw-change .pw-hint { grid-column: 1 / -1; margin: 0; }
+}
+.pw-change .fg { display: flex; flex-direction: column; gap: .3rem; }
+.pw-change label { font-size: .76rem; font-weight: 700; color: var(--muted); }
+.pw-change input {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: .6rem .7rem;
+  font-family: inherit; font-size: .9rem; width: 100%;
+}
+.pw-change input:focus { outline: none; border-color: var(--navy); }
+
+/* iOS Safari: stop zoom-on-focus and text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }
+
+</style>
+</head>
+<body>
+
+<!-- ===================== شاشة الدخول ===================== -->
+<div class="login-wrap" id="loginWrap">
+  <form class="login-card" id="loginForm">
+    <div class="login-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 26 24 10l18 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 24v14h9V28h8v10h9V24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>لوحة إدارة العقارات</h1>
+    <p>ادخل بكلمة السر عشان تضيف وتعدّل الوحدات.</p>
+    <div class="lf" id="gBox" hidden>
+      <button type="button" class="btn btn-outline btn-block" id="gSignIn">سجّل الدخول بحساب جوجل</button>
+      <p class="lf-privacy" id="gState">سجّل بحساب الإدارة بجوجل الأول.</p>
+    </div>
+    <div class="lf">
+      <label for="password">كلمة السر</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+    </div>
+    <p class="login-err" id="loginErr"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="loginBtn">دخول</button>
+    <a href="index.html" class="login-back">← رجوع للموقع</a>
+  </form>
+</div>
+
+<!-- ===================== أول تشغيل: اختيار كلمة السر ===================== -->
+<div class="login-wrap" id="setupWrap" hidden>
+  <form class="login-card" id="setupForm" novalidate>
+    <div class="login-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6 8 19v3h32v-3L24 6Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M12 22v14h24V22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="24" cy="29" r="3.4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M24 32v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>أول تشغيل — اختار كلمة السر</h1>
+    <div class="lf" id="gBox2" hidden>
+      <button type="button" class="btn btn-outline btn-block" id="gSignIn2">سجّل الدخول بحساب جوجل</button>
+      <p class="lf-privacy" id="gState2">سجّل بحساب الإدارة بجوجل الأول.</p>
+    </div>
+    <p>دي كلمة السر اللي هتدخل بيها لوحة الإدارة من أي جهاز. بتتحفظ مشفّرة (hash)، ومحدش يقدر يشوفها بعد كده — ولا أنا.</p>
+    <div class="lf">
+      <label for="newPass">كلمة السر الجديدة</label>
+      <input id="newPass" type="password" autocomplete="new-password" minlength="8" placeholder="8 حروف على الأقل" required />
+    </div>
+    <div class="lf">
+      <label for="newPass2">تأكيد كلمة السر</label>
+      <input id="newPass2" type="password" autocomplete="new-password" minlength="8" placeholder="اكتبها تاني" required />
+    </div>
+    <div class="pw-meter" id="pwMeter"><i></i></div>
+    <p class="pw-hint" id="pwHint">يفضّل حروف وأرقام ورموز، ومش اسمها أو رقم موبايلك.</p>
+    <p class="login-err" id="setupErr"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="setupBtn">حفظ وابدأ</button>
+    <a href="index.html" class="login-back">← رجوع للموقع</a>
+  </form>
+</div>
+
+<!-- ===================== التطبيق ===================== -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="tm">
+        <svg viewBox="0 0 48 48"><path d="M6 26 24 10l18 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 24v14h9V28h8v10h9V24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <strong>لوحة الإدارة</strong>
+        <small id="modeLabel">—</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">فتح الموقع</a>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+    </div>
+  </header>
+
+  <div class="banner" id="modeBanner" hidden>
+    وضع التجربة: أي تعديل بيتحفظ على الجهاز ده بس. اربط جوجل شيت (الخطوات في تبويب الإعدادات) عشان التعديلات تظهر لكل الزوار.
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="list">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      العقارات
+    </button>
+    <button class="tab" data-tab="form">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      إضافة وحدة
+    </button>
+    <button class="tab" data-tab="leads">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      العملاء <span class="count" id="leadsCount">0</span>
+    </button>
+    <button class="tab" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.1a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L6.1 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.1h4l.4-2.1a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      الإعدادات
+    </button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ---------- قائمة العقارات ---------- -->
+    <section class="panel" id="panel-list">
+      <div class="panel-head">
+        <div>
+          <h2>العقارات</h2>
+          <p class="muted" id="listSub">—</p>
+        </div>
+        <button class="btn btn-gold btn-sm" id="newFlatBtn">+ وحدة جديدة</button>
+      </div>
+
+      <div class="mini-stats" id="miniStats"></div>
+
+      <div class="search-row">
+        <input id="adminSearch" type="search" placeholder="ابحث بالاسم أو الكود أو المنطقة" />
+      </div>
+
+      <div class="flat-list" id="flatList"></div>
+      <div class="empty-state" id="listEmpty" hidden>
+        <p>مفيش وحدات لسه. اضغط «+ وحدة جديدة» وابدأ تضيف أول وحدة.</p>
+      </div>
+    </section>
+
+    <!-- ---------- فورم الإضافة ---------- -->
+    <section class="panel" id="panel-form" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 id="formTitle">إضافة وحدة جديدة</h2>
+          <p class="muted">املأ البيانات، ارفع الصور، وحدد الموقع على الخريطة.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="cancelEdit" hidden>إلغاء التعديل</button>
+      </div>
+
+      <form id="flatForm" class="form-grid">
+        <input type="hidden" id="fId" />
+
+        <div class="fg">
+          <label for="fCode">كود الوحدة <span>*</span></label>
+          <input id="fCode" list="codeList" required placeholder="A-111" autocomplete="off" />
+          <datalist id="codeList"></datalist>
+          <p class="hint">الكود ده اللي بيظهر للعميل في الكارت وعلى واتساب. ابدأ الكتابة وهيطلعلك أول كود فاضي — أو اكتب كود من عندك، بس لازم يكون مختلف عن أي وحدة تانية.</p>
+        </div>
+
+        <div class="fg full">
+          <label for="fTitle">عنوان الوحدة <span>*</span></label>
+          <input id="fTitle" required placeholder="مثال: شقة 165م استلام فوري — الشيخ زايد" />
+        </div>
+
+        <div class="fg">
+          <label for="fPurpose">الغرض</label>
+          <select id="fPurpose">
+            <option value="بيع">بيع</option>
+            <option value="إيجار">إيجار</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="fType">الفئة <span>*</span></label>
+          <input id="fType" list="catList" required placeholder="شقة، فيلا، محل…" autocomplete="off" />
+          <datalist id="catList"></datalist>
+          <p class="hint">اختار فئة من القائمة، أو اكتب فئة جديدة (زي «دوبلكس» أو «شاليه») — هتتحفظ مع الوحدة وتظهر في الفلتر على الموقع.</p>
+        </div>
+        <div class="fg">
+          <label for="fPrice">السعر (ج.م) <span>*</span></label>
+          <input id="fPrice" type="number" min="0" step="any" inputmode="numeric" required placeholder="4850000" />
+        </div>
+        <div class="fg">
+          <label for="fArea">المساحة (م²)</label>
+          <input id="fArea" type="number" min="0" step="any" inputmode="numeric" placeholder="165" />
+        </div>
+        <div class="fg">
+          <label for="fRooms">غرف نوم</label>
+          <input id="fRooms" type="number" min="0" step="any" inputmode="numeric" placeholder="3" />
+        </div>
+        <div class="fg">
+          <label for="fBaths">حمامات</label>
+          <input id="fBaths" type="number" min="0" step="any" inputmode="numeric" placeholder="2" />
+        </div>
+        <div class="fg">
+          <label for="fFloor">الدور</label>
+          <input id="fFloor" type="number" min="0" step="any" inputmode="numeric" placeholder="3" />
+        </div>
+        <div class="fg">
+          <label for="fDistrict">المنطقة</label>
+          <input id="fDistrict" placeholder="الشيخ زايد" list="districtList" />
+          <datalist id="districtList"></datalist>
+        </div>
+        <div class="fg full">
+          <label for="fAddress">العنوان بالتفصيل</label>
+          <input id="fAddress" placeholder="الحي الأول، الشيخ زايد، الجيزة" />
+        </div>
+        <div class="fg full">
+          <label for="fDesc">الوصف</label>
+          <textarea id="fDesc" rows="4" placeholder="اكتب تفاصيل الوحدة: التشطيب، الريسيبشن، الخدمات القريبة…"></textarea>
+        </div>
+
+        <div class="fg full">
+          <label>صور الوحدة</label>
+          <div class="uploader" id="uploader">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden />
+            <button type="button" class="drop" id="dropZone">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <b>اضغط لاختيار صور</b>
+              <span>أو اسحب الصور هنا — أول صورة هي اللي تظهر في الكارت</span>
+            </button>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="url-add">
+            <input id="imgUrl" placeholder="أو الصق رابط صورة" />
+            <button type="button" class="btn btn-ghost btn-sm" id="addUrlBtn">إضافة</button>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="fPhone">تليفون الوحدة (اختياري)</label>
+          <input id="fPhone" placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="fg">
+          <label for="fWa">واتساب الوحدة (اختياري)</label>
+          <input id="fWa" placeholder="201xxxxxxxxx" />
+        </div>
+        <div class="fg">
+          <label for="fStatus">الحالة</label>
+          <select id="fStatus">
+            <option value="متاح">متاح</option>
+            <option value="محجوز">محجوز</option>
+            <option value="تم البيع">تم البيع</option>
+            <option value="مخفي">مخفي (مش بيظهر في الموقع)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="fFeatured">وحدة مميزة</label>
+          <label class="switch"><input type="checkbox" id="fFeatured" /><span></span></label>
+        </div>
+
+        <div class="fg full">
+          <label>الموقع على الخريطة</label>
+          <p class="hint">اضغط على الخريطة عند مكان الوحدة، أو اكتب الإحداثيات.</p>
+          <div id="pickMap" class="pick-map"></div>
+          <div class="coords">
+            <input id="fLat" placeholder="خط العرض (lat)" />
+            <input id="fLng" placeholder="خط الطول (lng)" />
+          </div>
+        </div>
+
+        <div class="fg full">
+          <label for="fMapsUrl">لينك الوحدة على خرائط جوجل</label>
+          <p class="hint">افتح مكان الوحدة على خرائط جوجل ← «مشاركة» ← «نسخ اللينك»، والصق اللينك هنا. الزائر هيشوف زر «افتح الموقع على الخريطة» في صفحة الوحدة. لو سبتها فاضية، الزرار مايظهرش.</p>
+          <input id="fMapsUrl" type="url" inputmode="url" dir="ltr" placeholder="https://maps.app.goo.gl/..." />
+        </div>
+
+        <div class="form-actions full">
+          <button type="submit" class="btn btn-gold" id="saveBtn">حفظ الوحدة</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">تفريغ الفورم</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---------- العملاء ---------- -->
+    <section class="panel" id="panel-leads" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>العملاء اللي سجّلوا</h2>
+          <p class="muted">كل واحد دخل الموقع وملأ بياناته بيظهر هنا.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" id="refreshLeads">تحديث</button>
+          <button class="btn btn-ghost btn-sm" id="copyLeadsSheet">نسخ لجوجل شيت</button>
+          <button class="btn btn-ghost btn-sm" id="shareLeadsWa">مشاركة واتساب</button>
+          <button class="btn btn-gold btn-sm" id="exportLeads">تصدير Excel / CSV</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="leadSearch" type="search" placeholder="ابحث بالاسم أو الرقم" />
+      </div>
+      <div class="table-wrap">
+        <table class="leads-table">
+          <thead>
+            <tr><th>الاسم</th><th>الإيميل</th><th>الموبايل</th><th>بيدور على</th><th>المنطقة</th><th>الميزانية</th><th>التاريخ</th><th></th></tr>
+          </thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="leadsEmpty" hidden><p>لسه مفيش عملاء سجّلوا.</p></div>
+    </section>
+
+    <!-- ---------- الإعدادات ---------- -->
+    <section class="panel" id="panel-settings" hidden>
+      <div class="panel-head"><div><h2>الإعدادات والربط</h2><p class="muted">حالة الربط بجوجل شيت و Apps Script.</p></div></div>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <span class="dot" id="dotSheet"></span>
+          <div><strong>شيت القراءة (CSV)</strong><small id="sheetState">—</small></div>
+        </div>
+        <div class="status-card">
+          <span class="dot" id="dotApi"></span>
+          <div><strong>Apps Script (الكتابة)</strong><small id="apiState">—</small></div>
+        </div>
+        <div class="status-card">
+          <span class="dot" id="dotLeads"></span>
+          <div><strong>شيت العملاء</strong><small id="leadsState">—</small></div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>إزاي تربط جوجل شيت</h3>
+        <ol>
+          <li>افتح الشيت اللي فيه تبويب <b>العقارات</b> وتبويب <b>العملاء</b>، واضغط <b>مشاركة</b> ← <b>أي شخص معه الرابط: مشاهدة</b>.</li>
+          <li>خد معرف الشيت (الجزء اللي بين d/ و edit في الرابط) وحطه في <code>assets/js/config.js</code> في المتغير <code>sheetCsvUrl</code> بالشكل ده:
+            <code>https://docs.google.com/spreadsheets/d/SHEET_ID/gviz/tq?tqx=out:csv&amp;sheet=العقارات</code></li>
+          <li>افتح Apps Script من الشيت (Extensions ← Apps Script)، الصق الكود من ملف <code>google-apps-script/Code.gs</code>، وشغّل الدالة <code>setup</code> مرة واحدة.</li>
+          <li>Deploy ← New deployment ← Web app ← Execute as: <b>Me</b> ← Who has access: <b>Anyone</b>، وبعدها انسخ رابط <code>/exec</code> وحطه في <code>apiUrl</code>.</li>
+          <li>في Apps Script، غيّر كلمة السر من Project Settings ← Script properties ← <code>ADMIN_PASSWORD</code>.</li>
+        </ol>
+        <p class="muted">التفاصيل الكاملة خطوة بخطوة في ملف <b>SETUP.md</b>.</p>
+      </div>
+
+      <div class="info-box">
+        <h3>كلمة سر لوحة الإدارة</h3>
+        <p class="muted" id="pwStateLine">—</p>
+        <div class="pw-change" id="pwChangeBox">
+          <div class="fg">
+            <label for="pwCurrent">كلمة السر الحالية</label>
+            <input id="pwCurrent" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <div class="fg">
+            <label for="pwNew">كلمة السر الجديدة</label>
+            <input id="pwNew" type="password" autocomplete="new-password" placeholder="8 حروف على الأقل" />
+          </div>
+          <div class="fg">
+            <label for="pwNew2">تأكيد الجديدة</label>
+            <input id="pwNew2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" />
+          </div>
+          <button type="button" class="btn btn-navy btn-sm" id="pwSaveBtn">تغيير كلمة السر</button>
+          <p class="pw-hint" id="pwMsg"></p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>النسخة</h3>
+        <p class="muted">نسخة الموقع: <b id="verLabel2">v1.0</b> — لو عدّلت الملفات على جيت هوب، غيّر رقم النسخة في <code>config.js</code> عشان تتأكد إن المتصفح جاب آخر نسخة.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="fb-config.js"></script>
+<script src="fb-data.js"></script>
+<script>
+/* =========================================================
+   إعدادات الموقع — عدّل من هنا بس
+   ========================================================= */
+window.CONFIG = {
+  // بيانات المكتب (بتظهر في الهيدر والفوتر وصفحة التواصل)
+  siteName: 'شاري عقار',
+  tagline: 'شقق · فلل · مكاتب — الجيزة و6 أكتوبر',
+  phone: '01129847667',        // رقم التليفون اللي بيتصل بيه العميل
+  whatsapp: '201129847667',      // رقم الواتساب (بصيغة دولية بدون + وبدون أصفار)
+  email: 'info@example.com',
+  address: 'الجيزة، مصر',
+  hours: 'من السبت للخميس — 10 صباحًا حتى 8 مساءً',
+
+  // لينكات المكتب — سيبه فاضي لو مش موجود، والزرار بيختفي لوحده
+  social: {
+    facebook: '',
+    instagram: '',
+    tiktok: '',
+    youtube: '',
+    maps: ''            // رابط الموقع على خرائط جوجل
+  },
+
+  // الخريطة (نقطة البداية)
+  mapCenter: [29.99, 30.96],
+  mapZoom: 11,
+
+  // رابط الشيت المنشور (CSV) — بيتقرأ منه الموقع
+  // مثال: https://docs.google.com/spreadsheets/d/SHEET_ID/gviz/tq?tqx=out:csv&sheet=العقارات
+  sheetCsvUrl: '',
+
+  // رابط الـ Apps Script Web App (بيكتب منه الأدمن ونموذج العملاء)
+  // مثال: https://script.google.com/macros/s/AKfy..../exec
+  apiUrl: '',
+
+  // ملاحظة: كلمة سر الإدارة مش موجودة هنا. بتتحدد أول مرة من صفحة admin.html
+  // وبتتحفظ كـ hash (في Apps Script لو الـ apiUrl متوصل، أو على المتصفح في وضع التجربة).
+
+  currency: 'ج.م',
+  version: 'v1.0'
+};
+
+;
+/* =========================================================
+   أدوات مشتركة: CSV، تنسيق، تخزين، توست
+   ========================================================= */
+
+/* ---------- CSV parser (بيدعم علامات التنصيص والأسطر الجديدة) ---------- */
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else cell += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell); cell = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(c => c.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell);
+  if (row.some(c => c.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+/* ---------- ربط أعمدة الشيت بالحقول ---------- */
+const HEADER_ALIASES = {
+  id: ['معرف', 'id', 'كود', 'كود العقار'],
+  title: ['العنوان', 'عنوان العقار', 'title', 'الاسم'],
+  purpose: ['الغرض', 'نوع العرض', 'purpose', 'عرض'],
+  type: ['النوع', 'نوع العقار', 'type'],
+  price: ['السعر', 'price', 'سعر'],
+  area: ['المساحة', 'area', 'مساحة'],
+  rooms: ['غرف', 'غرف النوم', 'rooms'],
+  baths: ['حمامات', 'حمام', 'baths', 'حمامات ومطابخ'],
+  floor: ['الدور', 'floor'],
+  district: ['المنطقة', 'district', 'منطقة'],
+  address: ['العنوان التفصيلي', 'العنوان بالتفصيل', 'address'],
+  lat: ['خط العرض', 'lat', 'latitude'],
+  lng: ['خط الطول', 'lng', 'lon', 'longitude'],
+  mapsUrl: ['لينك الموقع', 'رابط الموقع', 'لينك الخريطة', 'رابط الخريطة', 'mapsurl', 'maps', 'map'],
+  description: ['الوصف', 'description', 'تفاصيل'],
+  images: ['الصور', 'images', 'صور'],
+  phone: ['الموبايل', 'التليفون', 'phone', 'تليفون'],
+  whatsapp: ['واتساب', 'whatsapp'],
+  status: ['الحالة', 'status'],
+  featured: ['مميز', 'featured'],
+  created: ['التاريخ', 'created', 'تاريخ الإضافة']
+};
+
+const CANONICAL_ORDER = ['id', 'title', 'purpose', 'type', 'price', 'area', 'rooms', 'baths',
+  'floor', 'district', 'address', 'lat', 'lng', 'mapsUrl', 'description', 'images', 'phone',
+  'whatsapp', 'status', 'featured', 'created'];
+
+function mapHeaders(headerRow) {
+  const clean = headerRow.map(h => String(h || '').trim().toLowerCase());
+  const map = {};
+  CANONICAL_ORDER.forEach((field, idx) => {
+    const aliases = HEADER_ALIASES[field] || [];
+    let found = -1;
+    for (const a of aliases) {
+      const at = clean.indexOf(a.toLowerCase());
+      if (at > -1) { found = at; break; }
+    }
+    map[field] = found > -1 ? found : (clean.length <= CANONICAL_ORDER.length ? idx : -1);
+  });
+  return map;
+}
+
+function toNumber(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = parseFloat(String(v).replace(/[^\d.\-]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+
+function splitImages(v) {
+  if (!v) return [];
+  return String(v).split(/[\n,|]+/).map(s => s.trim()).filter(Boolean);
+}
+
+/* لينك خرائط جوجل: بنقبله بس لو لينك خرائط فعلاً، غير كده بيرجع فاضي
+   عشان الزائر مايشوفش زر ميت */
+function safeMapsUrl(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  let u;
+  try { u = new URL(s); } catch (e) { return ''; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  const mapsHosts = /^(maps\.app\.goo\.gl|goo\.gl|maps\.google\.[a-z.]+|google\.[a-z.]+|maps\.google\.com)$/;
+  if (!mapsHosts.test(host)) return '';
+  const isShort = host === 'maps.app.goo.gl' || host === 'goo.gl' || host.indexOf('maps.google.') === 0;
+  const hasMapsPath = /^\/maps(\/|$|\?)/.test(u.pathname + (u.search ? '' : '')) || u.pathname.indexOf('/maps') === 0;
+  if (!isShort && !hasMapsPath) return '';
+  return u.href;
+}
+
+function normalizeFlat(raw) {
+  const f = {
+    id: String(raw.id || '').trim(),
+    title: String(raw.title || '').trim(),
+    purpose: /ايجار|إيجار|rent/i.test(raw.purpose) ? 'إيجار' : 'بيع',
+    type: String(raw.type || 'شقة').trim() || 'شقة',
+    price: toNumber(raw.price),
+    area: toNumber(raw.area),
+    rooms: toNumber(raw.rooms),
+    baths: toNumber(raw.baths),
+    floor: toNumber(raw.floor),
+    district: String(raw.district || '').trim(),
+    address: String(raw.address || '').trim(),
+    lat: toNumber(raw.lat),
+    lng: toNumber(raw.lng),
+    mapsUrl: safeMapsUrl(raw.mapsUrl),
+    description: String(raw.description || '').trim(),
+    images: Array.isArray(raw.images) ? raw.images : splitImages(raw.images),
+    phone: String(raw.phone || '').trim(),
+    whatsapp: String(raw.whatsapp || '').trim(),
+    status: String(raw.status || 'متاح').trim() || 'متاح',
+    featured: /^(نعم|true|1|yes|مميز)$/i.test(String(raw.featured || '').trim()),
+    created: String(raw.created || '').trim()
+  };
+  if (!f.id) f.id = 'A-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  return f;
+}
+
+function csvToFlats(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) return [];
+  const map = mapHeaders(rows[0]);
+  const flats = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const raw = {};
+    Object.keys(map).forEach(field => {
+      raw[field] = map[field] > -1 ? r[map[field]] : '';
+    });
+    if (!raw.title && !raw.price) continue;
+    flats.push(normalizeFlat(raw));
+  }
+  return flats;
+}
+
+/* ---------- تنسيق ---------- */
+function formatPrice(flat) {
+  const n = Number(flat.price || 0);
+  const cur = (window.CONFIG && CONFIG.currency) || 'ج.م';
+  const txt = n.toLocaleString('en-US');
+  return flat.purpose === 'إيجار' ? txt + ' ' + cur + ' / شهر' : txt + ' ' + cur;
+}
+
+function formatShortPrice(n) {
+  n = Number(n || 0);
+  if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + ' مليون';
+  if (n >= 1000) return Math.round(n / 1000) + ' ألف';
+  return String(n);
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function waNumber(flat) {
+  const raw = (flat && flat.whatsapp) || (window.CONFIG && CONFIG.whatsapp) || '';
+  return String(raw).replace(/[^\d]/g, '');
+}
+
+function waLink(flat) {
+  const num = waNumber(flat);
+  const priceTxt = formatPrice(flat);
+  const lines = [
+    'السلام عليكم، أنا مهتم بالعقار:',
+    '🏠 ' + flat.title,
+    '💰 ' + priceTxt,
+    flat.area ? '📐 ' + flat.area + ' متر' : '',
+    flat.rooms ? '🛏 ' + flat.rooms + ' غرف / 🚿 ' + flat.baths + ' حمام' : '',
+    flat.district ? '📍 ' + flat.district : '',
+    'كود العقار: ' + flat.id
+  ].filter(Boolean);
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+/* ---------- تخزين ---------- */
+const Store = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+    catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ---------- توست ---------- */
+function toast(msg, kind) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    document.body.appendChild(el);
+  }
+  el.className = 'toast show ' + (kind || '');
+  el.textContent = msg;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast'; }, 3200);
+}
+
+;
+/* بيانات تجريبية — بتظهر لو الشيت لسه مش متوصل */
+window.DEMO_FLATS = [
+ {
+  "id": "A-101",
+  "title": "شقة 165م تشطيب سوبر لوكس بالحي الأول — الشيخ زايد",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 4850000,
+  "area": 165,
+  "rooms": 3,
+  "baths": 2,
+  "floor": 3,
+  "district": "الشيخ زايد",
+  "address": "الحي الأول، الشيخ زايد، الجيزة",
+  "lat": 30.0131,
+  "lng": 30.9805,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.0131,30.9805",
+  "description": "شقة بالدور الثالث بمصعد، 3 غرف نوم منهم ماستر بحمام خاص، ريسيبشن 45م، مطبخ أمريكي، تشطيب سوبر لوكس. الشارع هادي وقريبة من الخدمات والمدارس. استلام فوري، وقابلة للتقسيط على سنتين.",
+  "images": [
+   "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-10"
+ },
+ {
+  "id": "A-102",
+  "title": "شقة 120م مفروشة للإيجار — المهندسين",
+  "purpose": "إيجار",
+  "type": "شقة",
+  "price": 18000,
+  "area": 120,
+  "rooms": 2,
+  "baths": 2,
+  "floor": 5,
+  "district": "المهندسين",
+  "address": "شارع جامعة الدول العربية، المهندسين، الجيزة",
+  "lat": 30.0561,
+  "lng": 31.2,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.0561,31.2",
+  "description": "شقة مفروشة بالكامل للإيجار السنوي، غرفتين نوم وريسيبشن كبير، مطبخ مجهز وتكييفات في كل الغرف. الدور الخامس بمصعد، قريبة من مترو البحوث وكل الخدمات.",
+  "images": [
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-11"
+ },
+ {
+  "id": "A-103",
+  "title": "فيلا 320م مستقلة بجنينة — الحي المتميز، 6 أكتوبر",
+  "purpose": "بيع",
+  "type": "فيلا",
+  "price": 12500000,
+  "area": 320,
+  "rooms": 5,
+  "baths": 4,
+  "floor": 0,
+  "district": "6 أكتوبر",
+  "address": "الحي المتميز، 6 أكتوبر، الجيزة",
+  "lat": 29.9726,
+  "lng": 30.938,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.9726,30.938",
+  "description": "فيلا مستقلة على 3 أدوار، 5 غرف نوم، جنينة وجراج لعربيتين، ريسيبشن مزدوج، تشطيب كامل. الشارع واسع وقريب من الأكسبو والمدارس الدولية.",
+  "images": [
+   "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-12"
+ },
+ {
+  "id": "A-104",
+  "title": "شقة 140م بحري بالدور الرابع — حدائق أكتوبر",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 3200000,
+  "area": 140,
+  "rooms": 3,
+  "baths": 2,
+  "floor": 4,
+  "district": "حدائق أكتوبر",
+  "address": "الحي السابع، حدائق أكتوبر، الجيزة",
+  "lat": 29.954,
+  "lng": 30.896,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.954,30.896",
+  "description": "شقة بحري 140م، 3 غرف نوم وريسيبشن وحمامين، تشطيب لوكس، قريبة من الخدمات والمحور. سعر مناسب للأسرة الصغيرة، وممكن التقسيط.",
+  "images": [
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-13"
+ },
+ {
+  "id": "A-105",
+  "title": "مكتب إداري 90م للإيجار — مول العرب، 6 أكتوبر",
+  "purpose": "إيجار",
+  "type": "مكتب",
+  "price": 25000,
+  "area": 90,
+  "rooms": 0,
+  "baths": 1,
+  "floor": 2,
+  "district": "6 أكتوبر",
+  "address": "مول العرب، 6 أكتوبر، الجيزة",
+  "lat": 29.999,
+  "lng": 30.933,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.999,30.933",
+  "description": "مكتب إداري تشطيب كامل بالدور الثاني، استقبال وغرفتين وحمام، تكييف مركزي. مناسب لشركة صغيرة أو مكتب محاسبة، وفي مكان حيوي بمواقف.",
+  "images": [
+   "https://images.unsplash.com/photo-1742630394132-cbd951f7d924?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-14"
+ },
+ {
+  "id": "A-106",
+  "title": "شقة 200م بانوراما — الحي الأول، 6 أكتوبر",
+  "purpose": "بيع",
+  "type": "شقة",
+  "price": 5600000,
+  "area": 200,
+  "rooms": 4,
+  "baths": 3,
+  "floor": 6,
+  "district": "6 أكتوبر",
+  "address": "الحي الأول، 6 أكتوبر، الجيزة",
+  "lat": 29.98,
+  "lng": 30.93,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.98,30.93",
+  "description": "شقة بانوراما 200م بالدور السادس، 4 غرف نوم، ريسيبشن واسع بإطلالة مفتوحة، 3 حمامات، تشطيب سوبر لوكس وغرفة خادمة.",
+  "images": [
+   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-15"
+ },
+ {
+  "id": "A-107",
+  "title": "شقة 110م للإيجار قانون جديد — الشيخ زايد",
+  "purpose": "إيجار",
+  "type": "شقة",
+  "price": 14000,
+  "area": 110,
+  "rooms": 2,
+  "baths": 2,
+  "floor": 2,
+  "district": "الشيخ زايد",
+  "address": "الحي الثالث، الشيخ زايد، الجيزة",
+  "lat": 30.02,
+  "lng": 30.97,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.02,30.97",
+  "description": "شقة تشطيب جديد للإيجار السنوي، غرفتين وريسيبشن، مطبخ ومنافع، دور ثاني بمصعد. قريبة من سوق الحي ومحطات المواصلات.",
+  "images": [
+   "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-16"
+ },
+ {
+  "id": "A-108",
+  "title": "محل 45م على شارع رئيسي — الحي المتميز",
+  "purpose": "إيجار",
+  "type": "محل",
+  "price": 35000,
+  "area": 45,
+  "rooms": 0,
+  "baths": 1,
+  "floor": 0,
+  "district": "6 أكتوبر",
+  "address": "الحي المتميز، 6 أكتوبر، الجيزة",
+  "lat": 29.97,
+  "lng": 30.94,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=29.97,30.94",
+  "description": "محل بواجهة 6 متر على شارع رئيسي، مناسب لصيدلية أو سوبر ماركت أو مطعم. تشطيب أساسي وجاهز لبدء النشاط.",
+  "images": [
+   "https://images.unsplash.com/photo-1690951842656-d236dd4b7960?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-17"
+ },
+ {
+  "id": "A-109",
+  "title": "أرض 400م سكني — بيفرلي هيلز الشيخ زايد",
+  "purpose": "بيع",
+  "type": "أرض",
+  "price": 9600000,
+  "area": 400,
+  "rooms": 0,
+  "baths": 0,
+  "floor": 0,
+  "district": "الشيخ زايد",
+  "address": "بيفرلي هيلز، الشيخ زايد، الجيزة",
+  "lat": 30.005,
+  "lng": 30.99,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.005,30.99",
+  "description": "قطعة أرض سكنية 400م على ناصية، مرافق كاملة وأوراق سليمة وجاهزة للبناء. فرصة للسكن أو الاستثمار.",
+  "images": [
+   "https://images.unsplash.com/photo-1693530369206-aeb0ad809918?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": false,
+  "created": "2026-12-18"
+ },
+ {
+  "id": "A-110",
+  "title": "دوبلكس 230م بجنينة خاصة — الشيخ زايد",
+  "purpose": "بيع",
+  "type": "دوبلكس",
+  "price": 7200000,
+  "area": 230,
+  "rooms": 4,
+  "baths": 3,
+  "floor": 1,
+  "district": "الشيخ زايد",
+  "address": "الحي الخامس، الشيخ زايد، الجيزة",
+  "lat": 30.01,
+  "lng": 30.965,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.01,30.965",
+  "description": "دوبلكس أرضي وأول بجنينة خاصة 60م، 4 غرف نوم، ريسيبشن مزدوج، تشطيب سوبر لوكس، جراج. مناسب لأسرة كبيرة.",
+  "images": [
+   "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=70&auto=format",
+   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=70&auto=format"
+  ],
+  "phone": "01129847667",
+  "whatsapp": "201129847667",
+  "status": "متاح",
+  "featured": true,
+  "created": "2026-12-10"
+ }
+];
+
+;
+/* =========================================================
+   طبقة البيانات — بتقرأ من جوجل شيت وبتكتب في Apps Script
+   ========================================================= */
+
+
+;
+/* =========================================================
+   لوحة الإدارة
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const C = window.CONFIG || {};
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  const TOKEN_KEY = 'aqar_admin_token';
+  let token = sessionStorage.getItem(TOKEN_KEY) || '';
+  let FLATS = [];
+  let LEADS = [];
+  let images = [];
+  let editingId = null;
+  let pickMap = null;
+  let pickMarker = null;
+  let mapReady = false;
+
+  const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#f1ece1"/><path d="M150 190 200 145l50 45M165 185v45h70v-45" fill="none" stroke="#cbbfa6" stroke-width="5"/></svg>'
+  );
+
+  /* ---------------- الدخول ---------------- */
+  async function doLogin(e) {
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    const err = $('#loginErr');
+    err.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'بيدخل…';
+    try {
+      token = await Data.login($('#password').value);
+      sessionStorage.setItem(TOKEN_KEY, token);
+      showApp();
+      await refresh();
+    } catch (ex) {
+      if (ex.code === 'first-run') { showSetup(); return; }
+      if (ex.code === 'need-google') { err.textContent = ex.message; showGoogle(''); return; }
+      err.textContent = ex.message === 'كلمة السر غلط' ? 'كلمة السر غلط' : 'مش قادر أدخل: ' + ex.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'دخول';
+    }
+  }
+
+  function showApp() {
+    $('#loginWrap').hidden = true;
+    $('#app').hidden = false;
+    const live = Data.isLive();
+    const api = Data.apiMode();
+    $('#modeLabel').textContent = live ? 'متصل بـ Firebase' : (api ? 'متصل — Google Sheets' : 'وضع تجريبي (على الجهاز)');
+    $('#modeBanner').hidden = live || api;
+    $('#verLabel2').textContent = C.version || 'v1.0';
+    setStatusDots();
+  }
+
+  function setStatusDots() {
+    const hasSheet = Data.hasSheet();
+    const hasApi = Data.isLive() || Data.apiMode();
+    const reads = hasSheet || hasApi;      // الاتنين بيقروا من نفس الشيت
+    $('#dotSheet').classList.toggle('on', reads);
+    $('#sheetState').textContent = reads ? 'متوصل' : 'مش متوصل';
+    $('#dotApi').classList.toggle('on', hasApi);
+    $('#apiState').textContent = hasApi ? 'متوصل' : 'مش متوصل';
+    $('#dotLeads').classList.toggle('on', hasApi);
+    $('#leadsState').textContent = hasApi ? (Data.apiMode() ? 'متوصل — العملاء بيتحفظوا في الشيت' : 'متوصل — العملاء بيتحفظوا في Firebase') : 'مش متوصل — بيتحفظ على الجهاز فقط';
+    const pwLine = $('#pwStateLine');
+    if (pwLine) {
+      pwLine.textContent = Data.apiMode()
+        ? 'كلمة السر محفوظة على سيرفر Apps Script كـ hash — مش موجودة في كود الموقع.'
+        : hasApi
+        ? 'كلمة السر محفوظة في Apps Script كـ hash (Script properties) — مش موجودة في كود الموقع.'
+        : 'وضع التجربة: كلمة السر محفوظة على المتصفح ده كـ hash. لما تربط Apps Script هتتحفظ على السيرفر وتشتغل من أي جهاز.';
+    }
+  }
+
+  /* ---------------- تحميل ---------------- */
+  async function refresh() {
+    const { flats } = await Data.loadFlats({ preferApi: true, token });
+    FLATS = flats;
+    renderList();
+    fillDistrictList();
+    fillCategoryList();
+    fillCodeList();
+    if (!editingId) $('#fCode').value = nextCode();
+    await loadLeads();
+  }
+
+  async function loadLeads() {
+    try {
+      LEADS = await Data.loadLeads(token);
+    } catch (e) {
+      LEADS = [];
+    }
+    $('#leadsCount').textContent = LEADS.length;
+    renderLeads();
+  }
+
+  /* ---------------- القائمة ---------------- */
+  function statusPill(f) {
+    if (f.status === 'مخفي') return '<span class="pill off">مخفي</span>';
+    if (f.status === 'محجوز') return '<span class="pill warn">محجوز</span>';
+    if (f.status === 'تم البيع') return '<span class="pill off">تم البيع</span>';
+    return '<span class="pill ok">متاح</span>';
+  }
+
+  function renderList() {
+    const q = ($('#adminSearch').value || '').trim().toLowerCase();
+    const list = FLATS.filter(f => !q ||
+      [f.title, f.id, f.district, f.address, f.type].join(' ').toLowerCase().includes(q));
+
+    $('#listSub').textContent = FLATS.length + ' وحدة — ' +
+      FLATS.filter(f => f.status === 'متاح').length + ' متاح';
+    $('#miniStats').innerHTML = `
+      <div class="ms"><b>${FLATS.length}</b><span>إجمالي الوحدات</span></div>
+      <div class="ms"><b>${FLATS.filter(f => f.purpose === 'بيع').length}</b><span>للبيع</span></div>
+      <div class="ms"><b>${FLATS.filter(f => f.purpose === 'إيجار').length}</b><span>للإيجار</span></div>
+      <div class="ms"><b>${FLATS.filter(f => f.featured).length}</b><span>مميزة</span></div>`;
+
+    $('#listEmpty').hidden = list.length > 0;
+    $('#flatList').innerHTML = list.map(f => `
+      <div class="flat-row" data-id="${escapeHtml(f.id)}">
+        <img src="${escapeHtml(f.images[0] || PLACEHOLDER)}" alt="" onerror="this.src='${PLACEHOLDER}'">
+        <div>
+          <div class="fr-title">${escapeHtml(f.title)}</div>
+          <div class="fr-meta">
+            <span class="pill gold">${escapeHtml(f.purpose)}</span>
+            <span>${escapeHtml(formatPrice(f))}</span>
+            <span>${f.area} م²</span>
+            <span>${escapeHtml(f.district || '')}</span>
+            ${statusPill(f)}
+            ${f.featured ? '<span class="pill gold">مميز</span>' : ''}
+          </div>
+        </div>
+        <div class="fr-actions">
+          <button class="icon-btn" data-edit="${escapeHtml(f.id)}" title="تعديل">
+            <svg viewBox="0 0 24 24"><path d="m4 20 4-1 10-10-3-3L5 16l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14 6 3 3" stroke="currentColor" stroke-width="1.7"/></svg>
+          </button>
+          <button class="icon-btn del" data-del="${escapeHtml(f.id)}" title="حذف">
+            <svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>`).join('');
+
+    $$('[data-edit]').forEach(b => b.onclick = () => startEdit(b.dataset.edit));
+    $$('[data-del]').forEach(b => b.onclick = () => removeFlat(b.dataset.del));
+  }
+
+  function fillCategoryList() {
+    const CAT_ORDER = ['شقة', 'فيلا', 'دوبلكس', 'مكتب', 'محل', 'أرض'];
+    const used = Array.from(new Set(FLATS.map(f => String(f.type || '').trim()).filter(Boolean)));
+    used.sort((a, b) => {
+      const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      const va = ia < 0 ? 99 : ia, vb = ib < 0 ? 99 : ib;
+      return va - vb || a.localeCompare(b, 'ar');
+    });
+    const dl = $('#catList');
+    if (dl) dl.innerHTML = used.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+  }
+
+  function fillDistrictList() {
+    const districts = Array.from(new Set(FLATS.map(f => f.district).filter(Boolean)));
+    $('#districtList').innerHTML = districts.map(d => `<option value="${escapeHtml(d)}">`).join('');
+  }
+
+  /* ---------------- الفورم ---------------- */
+  function switchTab(name) {
+    $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    try { $('.tab.active').scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+    ['list', 'form', 'leads', 'settings'].forEach(n => {
+      $('#panel-' + n).hidden = n !== name;
+    });
+    if (name === 'form') setTimeout(initPickMap, 120);
+    if (name === 'leads') loadLeads();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function normalizeCode(v) {
+    let c = String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (/^\d+$/.test(c)) c = 'A-' + c;
+    return c;
+  }
+
+  function nextCodes(count) {
+    const used = new Set(FLATS.map(f => String(f.id || '').trim().toUpperCase()));
+    let max = 100;
+    used.forEach(id => {
+      const m = /^A-(\d+)$/.exec(id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    const out = [];
+    let n = max + 1;
+    while (out.length < (count || 5) && n < max + 200) {
+      const code = 'A-' + n;
+      if (!used.has(code)) out.push(code);
+      n++;
+    }
+    return out;
+  }
+
+  function fillCodeList() {
+    const dl = $('#codeList');
+    if (!dl) return;
+    dl.innerHTML = nextCodes(5).map(c => `<option value="${c}"></option>`).join('');
+  }
+
+  function nextCode() {
+    const used = new Set(FLATS.map(f => String(f.id || '').trim().toUpperCase()));
+    let max = 100;
+    used.forEach(id => {
+      const m = /^A-(\d+)$/.exec(id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    let n = max + 1, code = 'A-' + n;
+    while (used.has(code)) { n++; code = 'A-' + n; }
+    return code;
+  }
+
+  function resetForm() {
+    editingId = null;
+    images = [];
+    $('#flatForm').reset();
+    $('#fId').value = '';
+    $('#fCode').value = nextCode();
+    $('#fCode').readOnly = false;
+    fillCodeList();
+    $('#formTitle').textContent = 'إضافة وحدة جديدة';
+    $('#cancelEdit').hidden = true;
+    $('#saveBtn').textContent = 'حفظ الوحدة';
+    renderThumbs();
+    if (pickMap && pickMarker) { pickMap.removeLayer(pickMarker); pickMarker = null; }
+    if (pickMap) pickMap.setView(C.mapCenter || [29.99, 30.96], C.mapZoom || 11);
+  }
+
+  function startEdit(id) {
+    const f = FLATS.find(x => x.id === id);
+    if (!f) return;
+    editingId = f.id;
+    images = f.images.slice();
+    $('#fId').value = f.id;
+    $('#fCode').value = f.id;
+    $('#fCode').readOnly = true;
+    $('#fTitle').value = f.title;
+    $('#fPurpose').value = f.purpose;
+    $('#fType').value = f.type;
+    $('#fPrice').value = f.price || '';
+    $('#fArea').value = f.area || '';
+    $('#fRooms').value = f.rooms || '';
+    $('#fBaths').value = f.baths || '';
+    $('#fFloor').value = f.floor || '';
+    $('#fDistrict').value = f.district || '';
+    $('#fAddress').value = f.address || '';
+    $('#fDesc').value = f.description || '';
+    $('#fPhone').value = f.phone || '';
+    $('#fWa').value = f.whatsapp || '';
+    $('#fStatus').value = f.status || 'متاح';
+    $('#fFeatured').checked = !!f.featured;
+    $('#fLat').value = f.lat || '';
+    $('#fLng').value = f.lng || '';
+    $('#fMapsUrl').value = f.mapsUrl || '';
+    $('#formTitle').textContent = 'تعديل: ' + f.title;
+    $('#cancelEdit').hidden = false;
+    $('#saveBtn').textContent = 'حفظ التعديل';
+    renderThumbs();
+    switchTab('form');
+    setTimeout(() => {
+      if (pickMap && f.lat && f.lng) setPick(f.lat, f.lng);
+    }, 200);
+  }
+
+  function renderThumbs() {
+    $('#thumbs').innerHTML = images.map((src, i) => `
+      <div class="thumb">
+        <img src="${escapeHtml(src)}" alt="" onerror="this.src='${PLACEHOLDER}'">
+        <button type="button" data-rm="${i}" title="حذف"><svg viewBox="0 0 24 24" style="width:10px;height:10px"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        ${i === 0 ? '<span class="first">الصورة الأساسية</span>' : ''}
+      </div>`).join('');
+    $$('[data-rm]').forEach(b => b.onclick = () => {
+      images.splice(Number(b.dataset.rm), 1);
+      renderThumbs();
+    });
+  }
+
+  async function addFiles(files) {
+    const arr = Array.from(files).filter(f => f.type.startsWith('image/'));
+    if (!arr.length) return;
+    toast('بنرفع ' + arr.length + ' صورة…');
+    for (const file of arr) {
+      try {
+        const url = await Data.uploadPhoto(file, token);
+        images.push(url);
+        renderThumbs();
+      } catch (e) {
+        toast('فشل رفع صورة: ' + e.message, 'err');
+      }
+    }
+    toast('تم رفع الصور', 'ok');
+  }
+
+  function collectFlat() {
+    const flat = {
+      id: editingId || normalizeCode($('#fCode').value),
+      title: $('#fTitle').value.trim(),
+      purpose: $('#fPurpose').value,
+      type: ($('#fType').value || '').trim() || 'شقة',
+      price: Number($('#fPrice').value || 0),
+      area: Number($('#fArea').value || 0),
+      rooms: Number($('#fRooms').value || 0),
+      baths: Number($('#fBaths').value || 0),
+      floor: Number($('#fFloor').value || 0),
+      district: $('#fDistrict').value.trim(),
+      address: $('#fAddress').value.trim(),
+      lat: Number($('#fLat').value || 0),
+      lng: Number($('#fLng').value || 0),
+      mapsUrl: safeMapsUrl($('#fMapsUrl').value.trim()),
+      description: $('#fDesc').value.trim(),
+      images: images.slice(),
+      phone: $('#fPhone').value.trim(),
+      whatsapp: $('#fWa').value.trim(),
+      status: $('#fStatus').value,
+      featured: $('#fFeatured').checked,
+      created: (FLATS.find(f => f.id === editingId) || {}).created || new Date().toISOString().slice(0, 10)
+    };
+    return flat;
+  }
+
+  async function saveFlat(e) {
+    e.preventDefault();
+    const flat = collectFlat();
+    const mapsRaw = $('#fMapsUrl').value.trim();
+    if (mapsRaw && !flat.mapsUrl) {
+      toast('اللينك ده مش لينك خرائط جوجل. افتح المكان على الخريطة، دوس «مشاركة» ← «نسخ اللينك»، والصق اللينك هنا.', 'err');
+      return;
+    }
+    if (!editingId) {
+      const code = normalizeCode($('#fCode').value);
+      if (!code) { toast('اكتب كود الوحدة الأول (زي A-111)', 'err'); $('#fCode').focus(); return; }
+      if (!/^[A-Z0-9\-_]{2,24}$/.test(code)) {
+        toast('الكود يقبل حروف إنجليزي وأرقام وشرطة بس (زي A-111)', 'err');
+        $('#fCode').focus();
+        return;
+      }
+      const dupLocal = FLATS.find(f => String(f.id).trim().toUpperCase() === code);
+      if (dupLocal) {
+        toast('الكود ' + code + ' مستخدم قبل كده في وحدة تانية — اختار كود مختلف.', 'err');
+        $('#fCode').focus();
+        return;
+      }
+      try {
+        const fresh = await Data.loadFlats({ preferApi: true, token });
+        const dupFresh = (fresh.flats || []).find(f => String(f.id).trim().toUpperCase() === code);
+        if (dupFresh) {
+          toast('الكود ' + code + ' اتسجل دلوقتي في الشيت — اختار كود مختلف.', 'err');
+          $('#fCode').focus();
+          return;
+        }
+      } catch (ex) { /* لو الشيت مش متاح، نكمل بالتحقق المحلي */ }
+      flat.id = code;
+      $('#fId').value = code;
+    }
+    if (flat.title.length < 4) { toast('اكتب عنوان واضح للوحدة', 'err'); return; }
+    if (!flat.price) { toast('اكتب سعر الوحدة', 'err'); return; }
+    if (!flat.images.length) { toast('ارفع صورة واحدة على الأقل', 'err'); return; }
+
+    const btn = $('#saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'بيحفظ…';
+    try {
+      await Data.saveFlat(flat, token);
+      toast('تم الحفظ', 'ok');
+      await refresh();
+      resetForm();
+      switchTab('list');
+    } catch (ex) {
+      toast('فشل الحفظ: ' + ex.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = editingId ? 'حفظ التعديل' : 'حفظ الوحدة';
+    }
+  }
+
+  async function removeFlat(id) {
+    if (!confirm('متأكد إنك عايز تحذف الوحدة دي؟')) return;
+    try {
+      await Data.deleteFlat(id, token);
+      toast('تم الحذف', 'ok');
+      await refresh();
+    } catch (e) {
+      toast('فشل الحذف: ' + e.message, 'err');
+    }
+  }
+
+  /* ---------------- خريطة اختيار الموقع ---------------- */
+  function initPickMap() {
+    if (mapReady || !window.L) return;
+    mapReady = true;
+    pickMap = L.map('pickMap', { scrollWheelZoom: false })
+      .setView(C.mapCenter || [29.99, 30.96], C.mapZoom || 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'OSM' }).addTo(pickMap);
+    pickMap.on('click', e => setPick(e.latlng.lat, e.latlng.lng));
+    const lat = Number($('#fLat').value), lng = Number($('#fLng').value);
+    if (lat && lng) setPick(lat, lng);
+  }
+
+  function setPick(lat, lng) {
+    lat = Number(lat); lng = Number(lng);
+    if (!lat || !lng) return;
+    $('#fLat').value = lat.toFixed(6);
+    $('#fLng').value = lng.toFixed(6);
+    if (!pickMap) return;
+    if (pickMarker) pickMarker.setLatLng([lat, lng]);
+    else {
+      pickMarker = L.marker([lat, lng], { draggable: true }).addTo(pickMap);
+      pickMarker.on('dragend', () => {
+        const p = pickMarker.getLatLng();
+        $('#fLat').value = p.lat.toFixed(6);
+        $('#fLng').value = p.lng.toFixed(6);
+      });
+    }
+    pickMap.setView([lat, lng], 15);
+  }
+
+  /* ---------------- العملاء ---------------- */
+  function fmtDate(v) {
+    if (!v) return '';
+    const d = new Date(v);
+    if (isNaN(d)) return String(v);
+    return d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  function renderLeads() {
+    const q = ($('#leadSearch').value || '').trim().toLowerCase();
+    const rows = LEADS.filter(l => !q ||
+      [l.name, l.phone].join(' ').toLowerCase().includes(q));
+    $('#leadsEmpty').hidden = rows.length > 0;
+    $('#leadsBody').innerHTML = rows.map(l => {
+      const phone = String(l.phone || '').replace(/[^\d]/g, '');
+      const wa = phone ? 'https://wa.me/' + (phone.startsWith('0') ? '2' + phone : phone) : '#';
+      return `<tr>
+        <td><b>${escapeHtml(l.name || '')}</b></td><td>${escapeHtml(l.email || '')}</td>
+        <td><a href="${wa}" target="_blank" rel="noopener">${escapeHtml(l.phone || '')}</a></td>
+        <td>${escapeHtml(l.intent || '')}</td>
+        <td>${escapeHtml(l.area || '')}</td>
+        <td>${escapeHtml(l.budget || '')}</td>
+        <td>${escapeHtml(fmtDate(l.created))}</td>
+        <td><a class="pill" href="${wa}" target="_blank" rel="noopener">واتساب</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function leadsTsv() {
+    const head = ['الاسم', 'الإيميل', 'الموبايل', 'بيدور على', 'المنطقة', 'الميزانية', 'التاريخ', 'المصدر'];
+    const rows = LEADS.map(l => [l.name, l.email, l.phone, l.intent, l.area, l.budget, fmtDate(l.created), l.source]
+      .map(v => String(v == null ? '' : v).replace(/\t/g, ' ')).join('\t'));
+    return head.join('\t') + '\n' + rows.join('\n');
+  }
+
+  async function copyLeadsSheet() {
+    if (!LEADS.length) { toast('مفيش عملاء لسه', 'err'); return; }
+    const text = leadsTsv();
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('اتنسخ — افتح جوجل شيت ودوس Ctrl+V', 'ok');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('اتنسخ — افتح جوجل شيت ودوس Ctrl+V', 'ok'); }
+      catch (x) { toast('مش قادر أنسخ — استخدم تصدير Excel', 'err'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function shareLeadsWa() {
+    if (!LEADS.length) { toast('مفيش عملاء لسه', 'err'); return; }
+    const lines = LEADS.slice(0, 50).map((l, i) =>
+      (i + 1) + ') ' + (l.name || '') + ' — ' + (l.phone || '') + (l.email ? ' — ' + l.email : '') +
+      ' — ' + (l.intent || '') + ' — ' + (l.area || '') + ' — ' + fmtDate(l.created));
+    const text = 'عملاء موقع شاري عقار (' + LEADS.length + '):\n' + lines.join('\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  function exportLeads() {
+    const head = ['الاسم', 'الموبايل', 'بيدور على', 'المنطقة', 'الميزانية', 'التاريخ', 'المصدر'];
+    const rows = LEADS.map(l => [
+      l.name, l.phone, l.intent, l.area, l.budget,
+      fmtDate(l.created), l.source
+    ].map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+    const csv = '\uFEFF' + head.join(',') + '\n' + rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('تم تصدير الملف', 'ok');
+  }
+
+  /* ---------------- الربط ---------------- */
+  function bind() {
+    $('#loginForm').addEventListener('submit', doLogin);
+    $('#setupForm').addEventListener('submit', doSetup);
+    $('#newPass').addEventListener('input', paintMeter);
+    $('#pwSaveBtn').addEventListener('click', changePassword);
+    $('#logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      token = '';
+      location.reload();
+    });
+    $$('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+    $('#newFlatBtn').onclick = () => { resetForm(); switchTab('form'); };
+    $('#cancelEdit').onclick = () => { resetForm(); switchTab('list'); };
+    $('#resetBtn').onclick = () => resetForm();
+    $('#flatForm').addEventListener('submit', saveFlat);
+    $('#adminSearch').addEventListener('input', renderList);
+    $('#leadSearch').addEventListener('input', renderLeads);
+    $('#refreshLeads').onclick = () => loadLeads();
+    $('#exportLeads').onclick = exportLeads;
+    const cs = $('#copyLeadsSheet'); if (cs) cs.onclick = copyLeadsSheet;
+    const sw = $('#shareLeadsWa'); if (sw) sw.onclick = shareLeadsWa;
+    const gb = $('#gSignIn'); if (gb) gb.onclick = googleClick;
+    const gb2 = $('#gSignIn2'); if (gb2) gb2.onclick = googleClick;
+
+    $('#dropZone').onclick = () => $('#fileInput').click();
+    $('#fileInput').addEventListener('change', e => addFiles(e.target.files));
+    ['dragenter', 'dragover'].forEach(ev => $('#dropZone').addEventListener(ev, e => {
+      e.preventDefault(); $('#dropZone').classList.add('drag');
+    }));
+    ['dragleave', 'drop'].forEach(ev => $('#dropZone').addEventListener(ev, e => {
+      e.preventDefault(); $('#dropZone').classList.remove('drag');
+    }));
+    $('#dropZone').addEventListener('drop', e => {
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+    $('#addUrlBtn').onclick = () => {
+      const v = $('#imgUrl').value.trim();
+      if (!v) return;
+      images.push(v);
+      $('#imgUrl').value = '';
+      renderThumbs();
+    };
+    ['#fLat', '#fLng'].forEach(sel => $(sel).addEventListener('change', () => {
+      const lat = Number($('#fLat').value), lng = Number($('#fLng').value);
+      if (lat && lng) setPick(lat, lng);
+    }));
+  }
+
+  /* ---------------- أول تشغيل: كلمة السر ---------------- */
+  function showSetup() {
+    $('#loginWrap').hidden = true;
+    $('#setupWrap').hidden = false;
+    setTimeout(() => $('#newPass').focus(), 120);
+  }
+
+  function strength(pw) {
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (pw.length >= 12) score++;
+    if (/[A-Za-z]/.test(pw) && /\d/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    return Math.min(score, 4);
+  }
+
+  function paintMeter() {
+    const pw = $('#newPass').value || '';
+    const lvl = strength(pw);
+    const meter = $('#pwMeter');
+    meter.dataset.level = String(lvl);
+    meter.querySelector('i').style.width = (lvl * 25) + '%';
+    const words = ['اكتب كلمة السر', 'ضعيفة', 'مقبولة', 'قوية', 'قوية جدًا'];
+    $('#pwHint').textContent = pw.length ? words[lvl] + (pw.length < 8 ? ' — محتاجة 8 حروف على الأقل' : '') : 'يفضّل حروف وأرقام ورموز، ومش اسمها أو رقم موبايلك.';
+  }
+
+  async function doSetup(e) {
+    e.preventDefault();
+    const btn = $('#setupBtn'), err = $('#setupErr');
+    const a = $('#newPass').value, b = $('#newPass2').value;
+    err.textContent = '';
+    if (a.length < 8) { err.textContent = 'كلمة السر لازم 8 حروف على الأقل'; return; }
+    if (a !== b) { err.textContent = 'كلمتين السر مش متطابقين'; return; }
+    btn.disabled = true; btn.textContent = 'بيحفظ…';
+    try {
+      const r = await Data.setPassword(a, '');
+      token = r.token || '';
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      $('#setupWrap').hidden = true;
+      showApp();
+      await refresh();
+      toast('تم حفظ كلمة السر — احفظها في مكان آمن', 'ok');
+    } catch (ex) {
+      err.textContent = 'مش قادر أحفظ: ' + ex.message;
+    } finally {
+      btn.disabled = false; btn.textContent = 'حفظ وابدأ';
+    }
+  }
+
+  async function changePassword() {
+    const msg = $('#pwMsg');
+    const cur = $('#pwCurrent').value, a = $('#pwNew').value, b = $('#pwNew2').value;
+    msg.textContent = '';
+    msg.className = 'pw-hint';
+    if (a.length < 8) { msg.textContent = 'كلمة السر الجديدة لازم 8 حروف على الأقل'; msg.classList.add('bad'); return; }
+    if (a !== b) { msg.textContent = 'كلمتين السر مش متطابقين'; msg.classList.add('bad'); return; }
+    const btn = $('#pwSaveBtn');
+    btn.disabled = true; btn.textContent = 'بيحفظ…';
+    try {
+      const r = await Data.setPassword(a, cur, token);
+      if (r.token) { token = r.token; sessionStorage.setItem(TOKEN_KEY, token); }
+      $('#pwCurrent').value = $('#pwNew').value = $('#pwNew2').value = '';
+      msg.textContent = 'تم تغيير كلمة السر ✓';
+      msg.classList.add('good');
+      setStatusDots();
+      toast('تم تغيير كلمة السر', 'ok');
+    } catch (ex) {
+      msg.textContent = ex.message;
+      msg.classList.add('bad');
+    } finally {
+      btn.disabled = false; btn.textContent = 'تغيير كلمة السر';
+    }
+  }
+
+  const ADMIN_EMAIL = String(window.ADMIN_EMAIL || '').toLowerCase();
+
+  function googleClick() {
+    Data.signInGoogle().then(u => setGoogleState(u)).catch(e => {
+      const st = $('#gState') || $('#gState2');
+      if (st) st.textContent = e.message || 'مش قادر أسجل الدخول';
+    });
+  }
+
+  function showGoogle(msg) {
+    ['#gBox', '#gBox2'].forEach(sel => { const el = $(sel); if (el) el.hidden = false; });
+    const st = $('#gState') || $('#gState2');
+    if (st && msg !== undefined) st.textContent = msg || 'سجّل بحساب الإدارة بجوجل الأول.';
+  }
+
+  function setGoogleState(u) {
+    const ok = !u ? false : (!ADMIN_EMAIL || String(u.email || '').toLowerCase() === ADMIN_EMAIL);
+    const msg = !u ? 'سجّل بحساب الإدارة بجوجل الأول.'
+      : ok ? ('متصل: ' + u.email) : ('الحساب ' + u.email + ' مش حساب الإدارة.');
+    ['#gState', '#gState2'].forEach(sel => { const el = $(sel); if (el) el.textContent = msg; });
+    ['#gSignIn', '#gSignIn2'].forEach(sel => { const el = $(sel); if (el) el.textContent = ok ? 'تغيير الحساب' : 'سجّل بحساب الإدارة'; });
+    const lb = $('#loginBtn'); if (lb) lb.disabled = !ok;
+    const sb = $('#setupBtn'); if (sb) sb.disabled = !ok;
+  }
+
+  async function boot() {
+    bind();
+    if (Data.isLive()) {
+      showGoogle('');
+      setGoogleState(Data.currentUser());
+      Data.onChange(setGoogleState);
+    }
+    if (token) { showApp(); await refresh(); return; }
+    let st = { configured: true };
+    try { st = await Data.authState(); } catch (e) {}
+    if (!st.configured) showSetup();
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+</body>
+   </html>
